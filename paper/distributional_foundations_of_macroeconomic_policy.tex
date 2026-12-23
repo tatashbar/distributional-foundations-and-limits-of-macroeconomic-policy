@@ -1,0 +1,1185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,array}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks,hypertexnames=false,hyperfootnotes=false,pdfauthor={Tohid Atashbar}]{hyperref}
+\hypersetup{pdftitle={The Distributional Foundations and Limits of Macroeconomic Policy: Household Heterogeneity, Wealth\textendash Earnings Dependence, and Optimal Monetary and Fiscal Policy}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\-}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}  % program names
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter   % title footnote marks: *, dagger, double dagger
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}          % largest saving gap left by n moments
+\newcommand{\cC}{\mathcal C}          % next-year utility term
+\newcommand{\cN}{\mathcal N}          % nominal moment
+\newcommand{\cU}{\mathcal U}          % bound on the first issue
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\gh}{\hat g}              % purchases ratio in a staggered year
+\newcommand{\rl}{\rho_-}              % late relative price after low news
+\newcommand{\rh}{\rho_+}              % late relative price after high news
+\newcommand{\vb}{\bar v}              % legal limit of the tax interaction
+\newcommand{\nw}{\mathsf n}           % expenditure news
+\newcommand{\pul}{\varpi}             % shape of the share adjustment
+\newcommand{\dm}{\bar d}              % cap on deposits
+\newcommand{\rb}{\bar r}              % share of holders, 12/35
+\newcommand{\sg}{\varsigma}           % sign of the assignment
+\newcommand{\cash}{\zeta}             % cash in wage units
+\newcommand{\nuU}{\nu_{\mathrm U}}    % earnings law in state U
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\UF}{\citet{atashbar2026unobservable}}
+\newcommand{\UFr}[1]{\citet[#1]{atashbar2026unobservable}}
+\newcommand{\UFp}[1]{\citep[#1]{atashbar2026unobservable}}
+\allowdisplaybreaks[2]
+\renewcommand{\arraystretch}{1.12}
+\title{\vspace{-3em}{\normalsize The Limits of Economic Policy --- Research Series, Paper X\thanks{This paper is Paper X of the research series \emph{The Limits of Economic Policy}. The papers of the series are work in progress; for the most recent version of each, readers should check its GitHub repository: Paper~I, \emph{The Limits of Economic Reform}, \url{https://github.com/tatashbar/limits-of-economic-reform}; Paper~II, \emph{The Limits of Rational Expectations}, \url{https://github.com/tatashbar/limits-of-rational-expectations}; Paper~III, \emph{The Limits of Policy Counterfactuals}, \url{https://github.com/tatashbar/limits-of-policy-counterfactuals}; Paper~IV, \emph{The Limits of Economic Aggregation}, \url{https://github.com/tatashbar/limits-of-economic-aggregation}; Paper~V, \emph{The Predictive Limits of Nash Equilibrium}, \url{https://github.com/tatashbar/predictive-limits-of-nash-equilibrium}; Paper~VI, \emph{The Limits of Market Stability}, \url{https://github.com/tatashbar/limits-of-market-stability}; Paper~VII, \emph{The Limits of Mechanism Design}, \url{https://github.com/tatashbar/limits-of-mechanism-design}; Paper~VIII, \emph{The Limits of AI and the Value of Human Judgment in Economic Policy}, \url{https://github.com/tatashbar/limits-of-ai-and-the-value-of-human-judgment}; Paper~IX, \emph{The Unobservable Foundations and Limits of Macroeconomic Policy}, \url{https://github.com/tatashbar/unobservable-foundations-and-limits-of-macroeconomic-policy}; Paper~X, \emph{The Distributional Foundations and Limits of Macroeconomic Policy}, \url{https://github.com/tatashbar/distributional-foundations-and-limits-of-macroeconomic-policy}; Paper~XI, \emph{The Limits of Monetary Diagnosis}, \url{https://github.com/tatashbar/limits-of-monetary-diagnosis}.}}\\[1.2ex] The Distributional Foundations and Limits\\ of Macroeconomic Policy\\[0.6ex] \large Household Heterogeneity, Wealth--Earnings Dependence,\\ \large and Optimal Monetary and Fiscal Policy}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
+author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 23 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check\\ \mbox{\footnotesize\url{https://github.com/tatashbar/distributional-foundations-and-limits-of-macroeconomic-policy}.}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent If the separate distributions of earnings and of wealth are known, does it still matter for policy who owns what? We study the question in constructed economies, whose numbers are chosen and not estimated. In the first, half of the workers have high earnings and half hold a maturing claim. We fix technology and both distributions and change only who holds the claim. At one public event of probability one half, the best one-year policy cuts the interest rate by 202 basis points and lowers public purchases if the high earners hold it. If the low earners hold it, the best policy raises both, the rate by 216 basis points. Each change starts from the population's own reference yield; the menu is bounded, welfare weights are equal and the nominal rate has no floor. Ownership is observable, so this is not a failure of identification. In the second economy, with uninsured earnings risk, two technologies give the same household histories and small policy responses, but at the same event opposite best large rate changes. There, worker populations with the same separate distributions in wage units and the same moments up to any order can differ in spending and in the best rate change. At that event the rate changes differ by at most .093 basis points, and the largest saving gap falls with the square of the order. The results are variants of known ideas on redistribution and aggregation. Several proofs are computer-assisted; the paper is not yet peer reviewed.
+\end{abstract}
+\noindent\textbf{JEL:} D31, D52, E21, E32, E52, E62, H63. \quad \textbf{Keywords:} household heterogeneity, joint distribution of earnings and wealth, incomplete markets, HANK, aggregation, monetary policy, fiscal policy, fiscal capacity, household saving, polynomial moments.
+
+\section{Introduction}\label{sec:intro}
+
+Consider two populations. In each, half of the workers have high earnings this year, and half own a financial claim that matures today. In the first population the high earners own the claims. In the second the low earners do. A statistical office that keeps one file on earnings and another on wealth sees no difference: the two separate distributions are the same. Firms have the same technology, and the government has inherited the same debt. Should the central bank and the treasury do the same thing in both?
+
+In the economy built below they should not. When claims and high earnings coincide, one group has much cash and saves part of it, so spending is low. When the low earners own the claims, all workers have the same cash and nobody saves, so spending is high. In this example the difference is large enough to turn the best policy around: a cut of the interest rate and lower public purchases in the first population, an increase of both in the second.
+
+This raises a more general question. Which facts about the joint distribution of earnings and wealth does a policymaker need? Would it help to know more moments of the distribution, or the complete history of every household? We give three answers, each in an economy whose numbers are chosen and not estimated.
+
+\subsection{Results}\label{sec:results}
+Time is annual and prices are partly sticky. One group of households, the owners, owns the firms and holds the public debt. The other group, the workers, can only save in a private deposit and cannot borrow. The treasury must repay its debt in every state.
+
+\emph{Who owns the claims} (Theorem~\ref{thm:ownership}). We fix the technology, the public debt, the preferences and the separate distributions of earnings and of claims among the workers, and change only the pairing.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\hline
+ & High earners own & Low earners own\\
+ & the claims & the claims\\\hline
+Output before the intervention & $.967$ & $1.024$\\
+Optimal change of the nominal rate, basis points & $-202$ & $+216$\\
+Optimal purchases (reference value $.33$) & $.3268$ & $.3337$\\
+Nominal log yield before the change, percent & $-4.42$ & $+1.20$\\
+Nominal log yield at the optimum, percent & $-6.44$ & $+3.36$\\
+Largest extra transfer to owners, percent of own output & $13.41$ & $10.19$\\\hline
+\end{tabular}
+\end{center}
+The limits of this result matter as much as the numbers. It concerns one constructed economy, one year, and one public event of probability one half. The policy change surprises the firms with sticky prices and is reversed after a year. It is chosen from a bounded menu, and welfare is the sum of all utilities with equal weights. In a numerical illustration, not certified, the two best policies have the same sign if workers count for about $10$ percent less than owners, or about $19$ percent more. The two rate changes start from different reference yields. In the first population the yield is negative already before the cut, and the economy has no floor on the nominal rate. A higher level of later prices makes these yields positive without any change in real outcomes (Remark~\ref{rem:yields}). The pairing is extreme: in the same illustration the sign changes when high earners hold about $65$ percent of the claims. The sizes near $200$ basis points come from a chosen feature of demand. And the pairing is observable. The result does not say that it is hidden; it says what two separate files leave out.
+
+\emph{Complete household records} (Theorems~\ref{thm:records} and~\ref{thm:later}). The second economy is recurrent: workers face uninsured earnings risk every year and save out of precaution. We give it two production technologies that differ in the way buyers would react to price differences that are never observed. The two economies agree on the complete history of every household and on the exact effects of small policy changes. At the same public event the best large policy nevertheless raises the rate by about $199$ to $201$ basis points in one and lowers it by about $194$ to $196$ in the other, depending on the wealth distribution. At the other public event both economies cut. This extends a result of \UF{} to an economy with many different households. The households are not the source of the disagreement. They are the same in both economies, and for this reason their records cannot reveal it.
+
+\emph{How many moments are enough} (Theorem~\ref{thm:moments}). In the same recurrent economy, take any finite list of moments of the joint distribution of earnings and deposits. There are two worker populations, reached with positive probability in a mixed year, that agree on all of them and on both separate distributions in wage units and still differ in total spending and in the best change of the interest rate. So no fixed finite list replaces the distribution \emph{exactly}. The difference is very small. No pairing with these separate distributions moves the best rate change at the event above by more than $.093$ basis points, and the largest difference in saving that $n$ moments leave open is of the order $1/n^2$ (Propositions~\ref{prop:gap} and~\ref{prop:order}). If state $\mathrm N$ of Section~\ref{sec:recurrent}, in which all workers earn the same, is announced for the next year, the reference yields of the two populations differ by more, by an amount in $[1.274,1.287]$ basis points in the explicit example (Proposition~\ref{prop:levels}). For practical purposes a few moments, or a suitable nonlinear statistic, do well here.
+
+\subsection{What is known and what this text adds}\label{sec:adds}
+The ideas are not new. That the joint distribution of income, balance sheets and spending propensities matters for the transmission of monetary policy is the message of \citet{auclert2019}. Theorem~\ref{thm:ownership} is a constructed example in which this dependence changes the sign of the optimal choice. It is well understood that household evidence alone does not determine effects in general equilibrium \citep{wolf2023}. Theorem~\ref{thm:records} is an instance with complete histories. Exact aggregation theory, from \citet{gorman1953} to \citet{lau1982}, already implies that a finite list of statistics suffices only for demand rules of a special form. Theorem~\ref{thm:moments} shows this failure at populations that are reached in equilibrium and carries it over to the best rate change, by a very small amount. In our search we did not find these constructions in earlier work. Section~\ref{sec:lit} names the closest earlier results that we found.
+
+The production side, the fiscal rules and the pricing of the economy are those of \UF, which studies one representative household. That text asks what an exact record reveals about natural rates, potential output, fiscal capacity and optimal policy. The present text replaces its household by owners and workers and asks what the distribution among them changes. What the proofs below need from it is repeated in Section~\ref{sec:economy} with proofs in Appendix~\ref{app:economy}, or cited by number.
+
+\subsection{How to read this text}
+Section~\ref{sec:economy} describes the economy. Section~\ref{sec:ownership} contains the ownership result and can be read directly after it. Section~\ref{sec:recurrent} sets up the recurrent economy, Section~\ref{sec:records} compares the two technologies, and Section~\ref{sec:moments} treats finitely many moments. Section~\ref{sec:open} collects the limits, Section~\ref{sec:lit} discusses related work, and Section~\ref{sec:how} says how the work was carried out and what has been checked. Longer proofs are in Appendices~\ref{app:economy} to~\ref{app:order}, and Appendix~\ref{app:programs} lists the programs. Each theorem is followed by a passage that says what it means and what it does not say; the economics can be read without the proofs. Theorems, propositions, lemmas and corollaries are numbered separately.
+
+\section{The economy with households}\label{sec:economy}
+
+The calendar, the producers, the taxes and the public debt are those of \UFr{Sections~3 and~7}. We repeat what is used below. The households are new. All numbers are chosen, not estimated.
+
+\subsection{Calendar, goods and policies}\label{sec:calendar}
+Each year has one of two publicly observed pricing regimes. In a \emph{mixed} year ($\mathrm M$) one sector has sticky and the other flexible prices. In a \emph{staggered} year ($\mathrm S$) two lines quote at different dates. Year zero is mixed. A mixed year is followed by a staggered year. A staggered year is followed by a mixed year with probability $1/4$ and by a staggered year otherwise. All draws are independent except where a dependence is stated.
+
+Let $u$ be the scale of activity. The government buys $uG$ units of the final good and taxes the revenue of the producers of varieties at a rate $\tau$. In a mixed year $u=1$ and the tax is $T=.49$; the reference value of purchases is $g=.33$. Two signs $i,j\in\{-1,1\}$ are drawn independently with equal probabilities. In a staggered year a \emph{disaster} occurs with probability $p=.08$; then $u=a=.915$ and the tax is $T$. Otherwise the year is \emph{normal}, $u=1$, and two signs $i,j$ are again drawn independently with equal probabilities. Before the state is known the treasury commits for a staggered year to
+\begin{equation}\label{eq:tax}
+ \tau_{ij}=T+r+\ell i+bj-vij,\qquad 0\le r\le.01,\quad 0\le\ell,b\le.003,\quad g\le G\le.333,\quad|v|\le\vb=.12 .
+\end{equation}
+This set of schedules is the \emph{legal box}, and $v$ is the \emph{tax interaction}. The \emph{base schedule} has $G=g$ and $r=\ell=b=v=0$. Historically a mixed year is followed by the base schedule. When a staggered year follows a staggered year, each of $r\in\{0,.01\}$, $\ell\in\{0,.003\}$, $b\in\{0,.003\}$ and $G\in\{.33,.333\}$ takes its two values independently with equal probabilities, and $v=0$. These are the sixteen \emph{historical schedules}.
+
+\emph{Goods in mixed years.} A sticky sector $\mathrm D$ and a flexible sector $\mathrm F$ supply the final good, each with a unit mass of varieties. One unit of output needs one unit of labor in $\mathrm D$ and $.8$ in $\mathrm F$. The elasticity of substitution between the varieties of $\mathrm F$ is $10/3$. Between the varieties of $\mathrm D$ it is $\epsilon_{ij}=8+\theta ij$, where $\theta\in[-3,3]$ describes the technology of the final producers. With $x=\log(P_{\mathrm D}/P_{\mathrm F})$ the unit cost of the final good is
+\begin{equation}\label{eq:cost}
+ P=P_{\mathrm F}\exp f(x),\qquad f(x)=\int_0^xs(v)\,\dd v ,
+\end{equation}
+where $s(x)$ is the share of the sticky sector in expenditure. Put $x_0=.005$, $w_0=.03$, $\gamma=.008$, and let $\pul(y)=[4y(1-y)]^3$ for $0\le y\le1$ and $\pul(y)=0$ elsewhere. In a cell with elasticity $E=8+\theta ij$,
+\begin{equation}\label{eq:share}
+ s(x)=\tfrac12-2x-\gamma\Big\{\lambda(E)\,\pul\Big(\frac{x-x_0}{w_0}\Big)+(1-\lambda(E))\,\pul\Big(\frac{-x-x_0}{w_0}\Big)\Big\}\qquad(|x|\le.1)
+\end{equation}
+with constant continuation outside $[-.1,.1]$, and
+\begin{equation}\label{eq:lambda}
+ \lambda(E)=\min\{1,\max\{0,(E-7.6)/3.4\}\}.
+\end{equation}
+The number $\lambda=\lambda(E)$ is the \emph{share weight}. The two \emph{share adjustments} are centered at $x=\pm.02$ and vanish for $|x|\le.005$, where $s(x)=\frac12-2x$ for every $\theta$. Values of $s$ lie in $(0,1)$, so $|f(x)|\le|x|$. This is a technology with constant returns \UFp{Proposition~20}. Firms in $\mathrm D$ quote after the auction of the preceding year and before the cell is known. Firms in $\mathrm F$ quote after the cell and after any policy decision.
+
+\emph{Goods in staggered years.} Two lines combine as $Y=2\sqrt{Y_1Y_2}$. The elasticity between the varieties of a line is $\epsilon_{ij}$ in the normal cells and $8$ in the disaster. The line productivities $(A_1,A_2)$ are $(5/4,4/5)$ or the reverse, with equal probabilities, announced before quoting. A nominal anchor $N$ is announced with the schedule; it is $.98$ or $1.02$ with equal probabilities when a staggered year follows a staggered year, and $1$ after a mixed year. Line~1 quotes before a nominal announcement $\nw=1\pm.025$ with equal probabilities, which we call \emph{news}. Line~2 quotes after the news. Only then is the state known, and nominal expenditure is $PY=N\nw u$.
+
+\subsection{Owners and workers}\label{sec:households}
+\emph{Owners.} A household sector of mass one owns all firms, receives the public rebates, and trades indexed and nominal bills. It maximizes
+\begin{equation}\label{eq:utility}
+ \E\sum_{t\ge0}\beta^t\Big[\log C^{\mathrm o}_t-\kappa\,k_{(t)}\frac{L^{\mathrm o}_t}{u_t}+\psi\log(u_tG_t)\Big],\qquad\beta=.98,
+\end{equation}
+where $k_{(t)}$ is $k_0$ in a mixed and $k$ in a staggered year. Put $c=1-g=.67$, $k_0=\frac78(1-T)/c$, $\psi=.9k_0g$ and $m=1-p+p/a$. The public debt that matures at date zero is $B_0=1.24$, and
+\begin{equation}\label{eq:constants}
+ k=(1-T)\tfrac78\sum_e\omega_e\frac e{e-g},\qquad X=B_0m\sum_e\frac{\omega_e}{e-g},
+\end{equation}
+with weights $\omega=(1,2,1)/4$ at $e=(.99,1,1.01)$. The two sums only define two rational constants, about $.666069$ and $1.864708$.
+
+\emph{Workers.} There is a nonatomic mass $\eta$ of workers, and we write $\kappa=1+\eta$. A worker has utility $\log C^i+\psi\log(uG)$ and a discount factor given below, which is smaller than $\beta$. The worker supplies $y\,u/(\kappa k_{(t)})$ units of labor inelastically, where $y$ is the worker's earnings state. The owners supply the remaining labor.
+
+\emph{The wage index.} The labor choice of the owners gives the real wage $w=\kappa k_{(t)}C^{\mathrm o}/u$. We measure the income of workers in units of the \emph{wage index}
+\[
+ W=\frac{uw}{\kappa k_{(t)}}=C^{\mathrm o},\qquad\text{and put}\qquad F=\kappa C^{\mathrm o} .
+\]
+So a worker with state $y$ earns $yW$, and $w=k_{(t)}F/u$. The number $F$ is the owners' consumption scaled to the whole population. With $\eta=0$ it is the consumption of the representative household of \UF.
+
+\emph{Deposits.} Workers can hold only a private deposit that is indexed to the wage. A deposit of face $d'$ costs $\beta Wd'$ and pays $d'W'$ next year. The owners take the opposite position. A worker who enters the year with the face $d$ consumes
+\begin{equation}\label{eq:worker}
+ C^i=W(y+d-\beta d'),\qquad0\le d'\le\dm .
+\end{equation}
+There are no contracts on individual income, workers cannot borrow, and they cannot hold public bills. These are explicit restrictions of the market structure. We call $\cash=y+d$ the worker's \emph{cash} in wage units and $h=\cash-\beta d'$ the worker's consumption in wage units.
+
+\subsection{Accounts and timing}\label{sec:accounts}
+Let $\mu$ be the probability distribution of $(d,y)$ among workers. Final output is $Y=C^{\mathrm o}+\eta\int C^i\dd\mu+uG$, profits are $\Pi=(1-\tau)Y-wL$, and $R\ge0$ is a lump-sum rebate to the owners. A one-year indexed bill and a one-year nominal bill in zero net supply cost, in their own units,
+\begin{equation}\label{eq:bills}
+ Q=\beta F\,\E_t(1/F'),\qquad Q^{\mathrm n}=\beta PF\,\E_t[1/(P'F')],
+\end{equation}
+where a prime denotes the next year. The budgets of the owners and of the treasury are
+\begin{align}
+ C^{\mathrm o}+QB'+\eta W\!\int d\,\dd\mu&=wL^{\mathrm o}+\Pi+R+B+\eta\beta W\!\int d'\dd\mu,\label{eq:ownerbudget}\\
+ B+uG+R&=\tau Y+QB'.\label{eq:budgets}
+\end{align}
+The private payments cancel when the budgets of owners and workers are added. Under the ordinary fiscal rule the treasury raises $\beta FX$ at every auction, so the new face is $B'=X/\E_t(1/F')$.
+
+\emph{Order of events.} The population and the schedule are known before prices are set. In a mixed year the sticky firms quote, the signs are observed, a policy decision may be taken, the flexible firms quote, a decision about extra debt may be taken, and production takes place. In a staggered year productivities are drawn, line~1 quotes, news arrives, line~2 quotes, the state is realized, and production takes place. After production the workers choose deposits. Then the regime, the schedule, the anchor and the earnings of the next year are announced, and the public bills are sold.
+
+An \emph{equilibrium} is a collection of adapted prices and quantities that satisfies optimality of firms, owners and workers, cost minimization of final producers, the budgets, the announced rules, repayment of the debt and market clearing at every history that is reached. Everyone has rational expectations given public information, and a worker takes the aggregate path as given. Public debt satisfies the terminal condition $\E_t[\beta^nB_{t+n}/F_{t+n}]\to0$ at every history.
+
+\begin{assumption}[Selection]\label{ass:selection}
+Quotes are symmetric within each line and sector. In a mixed year the equilibrium with the announced reference quote $P_{\mathrm D}=1$ is selected whenever it exists.
+\end{assumption}
+
+\begin{lemma}[Accounts and budgets]\label{lem:accounts}
+\begin{enumerate}[label=(\alph*)]
+\item In every equilibrium in which the owners' deposit position is interior, a deposit that pays $W'$ next year has the price $\beta W$.
+\item If all workers hold deposits in $[0,\dm]$ and public debt satisfies the terminal condition, the owners' plan is optimal.
+\item With $\bar h=\int h\,\dd\mu$, private consumption is $C^{\mathrm o}+\eta\int C^i\dd\mu=qF$, where
+\begin{equation}\label{eq:q}
+ q=\frac{1+\eta\bar h}\kappa,\qquad Y=qF+uG .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+We call $q$ the \emph{demand factor}. It is the only channel by which the distribution of earnings and deposits enters current spending. If every worker consumes one wage unit, $q=1$, and the aggregate economy is that of the representative household. The lemma is proved in Appendix~\ref{app:economy}.
+
+\subsection{Pricing}\label{sec:pricing}
+Firms are atomless, meet all orders, and maximize expected real profits weighted by $1/F$. The first result says that a quote that satisfies the first-order condition is a global optimum.
+
+\begin{lemma}[Global pricing]\label{lem:pricing}
+Let the states $s$ have a probability law, elasticities $\epsilon_s>1$ in an interval of length at most $6$, taxes $\tau_s<1$ and costs $c_s>0$ relative to the quote. Suppose that the ratio of the largest to the smallest value of $c_s\epsilon_s/[(1-\tau_s)(\epsilon_s-1)]$ is below $49/25$. If $\xi=1$ is a stationary point of $\E\{\varkappa_s[(1-\tau_s)\xi-c_s]\xi^{-\epsilon_s}\}$ with positive weights $\varkappa_s$ such that $\E[\varkappa_s(1-\tau_s)]$ is finite, then it is the unique maximizer on $(0,\infty)$. The condition on the ratio holds for elasticities in $[5,11]$ if the cost is the same in all states and the taxes are in the legal box.
+\end{lemma}
+
+\begin{proposition}[Mixed year]\label{prop:mixed}
+Let $P_{\mathrm D}=1$ and let $q>0$ be the demand factor of a mixed year. For given $x$ and $G$,
+\begin{equation}\label{eq:mixed}
+ F=ce^{-f(x)},\qquad PF=ce^{-x},\qquad Y=qce^{-f(x)}+G,\qquad L=\big(qc+Ge^{f(x)}\big)\cL_0(x),
+\end{equation}
+where
+\begin{equation}\label{eq:labor}
+ \cL_0(x)=.8+(e^{-x}-.8)s(x),\qquad\cL(x)=e^{f(x)}\cL_0(x) .
+\end{equation}
+If $x=0$ and $G=g$ are expected with certainty, $P_{\mathrm D}=1$ is the unique global best reply of a sticky firm, for every $q>0$ that is known before the quote.
+\end{proposition}
+\begin{proof}
+The markup of sector $\mathrm F$ is $10/7$, so $P_{\mathrm F}/P=.8w/[.7(1-T)]=F/c$ by $w=k_0F$ and $k_0c=\frac78(1-T)$. With \eqref{eq:cost} this gives $F=ce^{-f}$. Since $P_{\mathrm F}=e^{-x}$ and $P=e^{f-x}$, $PF=ce^{-x}$. Output follows from \eqref{eq:q}. One unit of $\mathrm D$ needs one unit of labor and one unit of $\mathrm F$ needs $.8$, so labor per unit of output is $sP/P_{\mathrm D}+.8(1-s)P/P_{\mathrm F}=e^f\cL_0$.
+
+At $x=0$ and $G=g$ one has $F=c$, $P=1$, $s=\frac12$, and the revenue weight $sY/F=\frac12(q+g/c)$ is the same in the four cells. It cancels from the first-order condition. The unit cost relative to the quote is $k_0c=\frac78(1-T)$. The derivative of the expected payoff at the quote one is proportional to $\E[(1-T)(1-\epsilon)+k_0c\,\epsilon]$, which is zero because the mean elasticity is $8$. Lemma~\ref{lem:pricing} gives global optimality.
+\end{proof}
+
+In a staggered year put $\rho=A_2P_2/P$, so that $A_1P_1/P=1/\rho$ because $A_1A_2=1$, and define
+\begin{equation}\label{eq:D}
+ D=\tfrac18\{7[1-T-(1-p)r]+(1-p)\theta v\},\qquad\phi=\frac Dk,\qquad\gh=\frac G{q\phi} .
+\end{equation}
+The number $D$ is the common unit cost relative to its own price that the pricing of the two lines implies.
+
+\begin{proposition}[Staggered year]\label{prop:staggered}
+Let $q\ge1$ be the demand factor of a staggered year, known before the quotes. For every $\theta\in[-3,3]$ and every schedule in the legal box the year has exactly one equilibrium that is symmetric within lines. In it $\rho=\rl$ after low and $\rho=\rh$ after high news, where $\rl<1<\rh$ is the only positive solution of
+\begin{equation}\label{eq:stagg}
+ \rh(\gh+\rh)=\tfrac{41}{39}\,\rl(\gh+\rl),\qquad\sum_{v\in\{\rl,\rh\}}\Big(1+\frac{\gh}v\Big)(1-v^2)=0 .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:staggalloc}
+ F=u\phi\rho,\qquad Y=u(G+q\phi\rho),\qquad w=D\rho,\qquad L=\tfrac12Y(\rho+1/\rho),\qquad\E[1/F]=\frac{mJ}\phi,
+\end{equation}
+with $J=\frac12(1/\rl+1/\rh)$. The allocation does not depend on $\ell$, on $b$ or on the anchor.
+\end{proposition}
+So the distribution of households changes a staggered year only through the ratio $\gh=G/(q\phi)$. At $q=1$ this is \UFr{Proposition~7}. The proof is in Appendix~\ref{app:economy}.
+
+\subsection{How much debt can be promised}\label{sec:debt}
+Let
+\[
+ \Gamma_t=\E_{t-1}[1/F_t],\qquad Z_t=B_t\Gamma_t ,
+\]
+with the expectation at the auction that issues the face $B_t$, after the regime, the schedule and the population of year $t$ have been announced. We call $Z_t$ the \emph{normalized promise}. A \emph{plan} consists of nonnegative rebates, issues, and schedules in the legal box for staggered years. Each is a function of public information at the settlement at which it is announced. In this subsection mixed years have $x=0$ and $G=g$. Every face is repaid in every state, and the terminal condition holds. By \eqref{eq:bills}, $QB'=\beta F_tZ_{t+1}$, so
+\begin{equation}\label{eq:gov}
+ B_t=\tau_tY_t-u_tG_t-R_t+\beta F_tZ_{t+1} .
+\end{equation}
+For a ratio $\gh$ and the solution of \eqref{eq:stagg} put
+\begin{equation}\label{eq:K}
+ K(\gh)=\frac{amJ\,[T\rl-(1-T)\gh]}{1-\beta amJ\rl},\qquad K_\theta=\max_{\gh\ \mathrm{legal},\ q=1}K(\gh) .
+\end{equation}
+
+\begin{proposition}[The financing limit when the demand factor is one]\label{prop:limit}
+Let $\theta\in[-3,3]$, and suppose that from some date $t_*$ on the demand factor is one at every history and for every plan.
+\begin{enumerate}[label=(\alph*)]
+\item For every plan and at every incoming staggered-year history with $t\ge t_*$, $Z_t\le K_\theta$.
+\item The maximum in \eqref{eq:K} is attained at $G=g$, $r=0$, $v=\vb\sign\theta$ (either sign if $\theta=0$). This schedule in every staggered year from $t_*$ on, with $\ell=b=0$, and the promise $Z_t=K_\theta$ at every settlement satisfy all constraints in these years.
+\end{enumerate}
+\end{proposition}
+This is \UFr{Theorem~2(a), (b)}, stated there for the representative household, with $F$ in the place of its consumption. We repeat the proof in Appendix~\ref{app:economy}, because Section~\ref{sec:finance} changes one step of it. The bound holds against every plan: the face issued before a staggered year must also be repaid if low news, a disaster and a further staggered year come together.
+
+\section{Who owns the claims}\label{sec:ownership}
+
+\subsection{The experiment}\label{sec:experiment}
+Technology is fixed at $\theta=1.3$. On the event $ij=1$ the elasticity is then $9.3$ and the share weight is $\lambda=\frac12$. The mass of workers is $\eta=.8$, so $\kappa=1.8$. Deposits have the cap $\dm=1$, which will not bind.
+
+At date zero half of the workers earn $1.08$ and half earn $.08$ wage units. Half of the workers hold a maturing private claim on the owners that pays $.75W+.25\,c/\kappa$ goods, and the other half hold nothing. There are two populations.
+\begin{itemize}[nosep]
+\item \emph{Aligned}: the workers with high earnings hold the claims.
+\item \emph{Crossed}: the workers with low earnings hold the claims.
+\end{itemize}
+The separate distributions of earnings and of claims, the total liability of the owners, the public debt, the technology and all preferences are the same. The pairing is drawn before the quotes, independently of the signs, and is public. From date one on every worker earns one wage unit. The discount factors of the workers are $.8$ from date zero to one, $.65$ from date one to two, and $.8$ afterwards; the owners keep $\beta=.98$. We write $\delta=.8$. The factor $.65$ makes workers save nothing at date one, so that the distribution returns to a common point after one year.
+
+Before any surprise the target of date zero is $PF=c$, with $G=g$. Date one is a staggered year with the base schedule and the anchor $1$. Later years follow the transition law of Section~\ref{sec:calendar} and the historical schedules, with $x=0$ and $G=g$ in mixed years.
+
+\emph{The decision.} At date zero, after the sticky quote and after the event $ij=1$ is public, the authority chooses a pair
+\[
+ (x,G)\in[-.05,.05]\times[.30,.36]
+\]
+for one year. Nobody expected this decision, and the rules above hold again from date one on. The number $x$ is the logarithm of the relative price $P_{\mathrm D}/P_{\mathrm F}$, implemented through the one-year nominal rate. The resulting change of the nominal log rate from the reference value of the same population is written $I$.
+
+\emph{The criterion.} The authority maximizes the expected discounted utility of the owners plus the sum of the expected discounted utilities of all workers, each with its own discount factors and with weight one, evaluated at the time of the decision.
+
+\begin{theorem}[Ownership reverses the best policy]\label{thm:ownership}
+This theorem concerns the constructed economy of Sections~\ref{sec:economy} and~\ref{sec:experiment} with Assumption~\ref{ass:selection}, with all its chosen numbers, conditional on the public event $ij=1$ of probability $1/2$ at date zero, and the unanticipated one-year decision, the menu and the criterion of Section~\ref{sec:experiment}. In each of the two populations there is a unique optimal pair, and it is interior to the menu.
+\begin{center}\small\upshape
+\begin{tabular}{@{}lrr@{}}
+\hline
+ & Aligned & Crossed\\\hline
+Change $I$ of the nominal log rate, basis points & $[-202.08,-201.90]$ & $[216.30,216.32]$\\
+Optimal purchases ($g=.33$ before) & $[.32682,.32684]$ & $[.33370,.33371]$\\\hline
+Nominal log yield at the reference, percent & $-4.4162$ & $1.1951$\\
+Nominal log yield at the optimum, percent & $[-6.4371,-6.4353]$ & $3.3582$\\\hline
+\end{tabular}
+\end{center}
+Each change is measured from the reference yield of the same population. The same pairs are optimal if the menu for the rate is $|I|\le.049$ in both populations. No lower bound on the nominal rate is imposed. The numbers are computer-assisted, with exact rational arithmetic and outward rounding.
+\end{theorem}
+
+The populations differ before the intervention as follows. The values are exact fractions or rounded from certified intervals.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\hline
+Before the intervention & Aligned & Crossed\\\hline
+Mean new deposit per worker & $19/98=.193878$ & $0$\\
+Demand factor $q$ at date zero & $214/225=.951111$ & $233/225=1.035556$\\
+Demand factor $q_1$ at date one & $479/441=1.086168$ & $1$\\
+Output & $.967244$ & $1.023822$\\
+Real log yield, percent & $1.2501$ & $1.2499$\\
+Largest extra transfer to owners, goods & $.129754$ & $.104343$\\
+Largest extra transfer, percent of own output & $13.4148$ & $10.1915$\\\hline
+\end{tabular}
+\end{center}
+Output is $5.849$ percent higher in the crossed population. The room for an extra transfer is larger in the aligned population, by $3.223$ percent of output, each limit being a share of its own output; Proposition~\ref{prop:transfer} says what this limit means.
+
+\subsection{What the theorem says and what it does not say}\label{sec:ownlimits}
+The two separate distributions, the technology and the debt do not determine the direction of the best policy here. One needs to know who holds the claims. In the aligned population the claims go to workers who already have high earnings. They have cash of about two wage units, save a part, and current demand is low. In the crossed population the claims bring all workers to the same cash and nobody saves. The demand factors, $.951$ and $1.036$, lie on the two sides of a point at which the best choice jumps from one adjustment of demand to the other (numerical illustration, not certified). The theorem is an example. It does not say that such reversals are common or how large they are in any country. The following limits belong to it. Values called a numerical illustration are floating-point results; they are not certified and are not used in a proof.
+
+\emph{Ownership is observed.} The authority knows the pairing in each population. The records of the two populations differ, and one conditional probability, the share of the claims held by high earners, tells them apart. The theorem shows what is lost when earnings and wealth are recorded separately.
+
+\emph{The levels of the yields.} The reference yields differ by $5.6$ percentage points although the real yields are almost equal. The spending target of the next year is the same in both populations, and next year's real demand is higher in the aligned one. So its next price level is lower, expected deflation is strong, and the nominal yield is negative before the intervention. The best policy lowers it further. This is possible because the economy has bills and no cash. A floor of zero would exclude even the reference point of the aligned population. The next remark shows that the level is a normalization of later prices. The difference between the two populations is not.
+
+\begin{remark}[Positive date-zero yields]\label{rem:yields}
+In both populations multiply by a common $\nu>0$, known before date-zero pricing, every nominal anchor and nominal spending target from date one on, and the reference sticky quote of every later mixed year. All real allocations at all dates, welfare, the transfer limits, the function $I(x)$ and both optimal pairs are unchanged. The price level is multiplied by $\nu$ from date one on, and every one-year nominal log yield at date zero rises by $\log\nu$. Nominal yields between later dates do not change.
+
+\emph{Proof.} In a staggered year the pricing conditions contain the early quote only through $A_1P_1/N$; in a mixed year they contain only relative prices and the ratio of nominal spending to the reference quote. So the old quantities with prices multiplied by $\nu$ satisfy all conditions of the firms and the scaled targets. Taxes are rates on revenue, public debt is indexed, deposits pay in wage units, the inherited private claim is a claim to goods, and nominal bills are in zero net supply. All real budgets are therefore the same. The date-zero target and quote are not changed. The date-zero price of a nominal bill, $\beta PF\,\E[1/(P'F')]$, is divided by $\nu$ at every $x$; between later dates $P$ and $P'$ are both scaled. \qed
+
+With $\nu=1.07$ the date-zero nominal log yields are, in percent, $2.350$ at the reference and between $.328$ and $.331$ at the optimum in the aligned population, and $7.961$ and $10.124$ in the crossed one. Each optimum therefore stays optimal if a floor of zero is imposed on the date-zero yield. With $\nu=1.10$ the yield is positive on the whole menu $|I|\le.049$ in both populations. Yields at later dates can still be negative in some states.
+\end{remark}
+
+\emph{The welfare weights.} The reversal depends on the criterion. Let the weight of each worker relative to an owner vary, with the total weight fixed. In a numerical illustration, not certified, the two best policies have opposite signs for relative weights between about $.91$ and $1.19$. Above this range both populations have a cut as the best policy, below it both have an increase. Both optima are inside the menu and opposite for relative weights between about $.97$ and $1.10$. The owners supply all the labor that changes, so their weight sets the cost of output.
+
+\emph{How strong the sorting must be.} Let the high earners hold a share $\varphi$ of the claims. The best change of the nominal rate, in basis points, is as follows (numerical illustration, not certified).
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\hline
+Share $\varphi$ & $0$ & $.25$ & $.50$ & $.64$ & $.66$ & $.75$ & $1$\\\hline
+Best change & $+216.3$ & $+208.4$ & $+200.6$ & $+196.2$ & $-192.2$ & $-194.8$ & $-202.0$\\\hline
+\end{tabular}
+\end{center}
+In this illustration the sign jumps near $\varphi=.65$. If the claims are independent of earnings, $\varphi=\frac12$, the best policy is already an increase of about $201$ basis points. So the cut needs strong positive sorting.
+
+\emph{The source of the reversal.} Current demand is what turns the policy around (numerical illustration, not certified). The effect of the policy on next year's distribution is part of the calculation, but it is not needed for the signs: with claims that are fully indexed to the wage, so that saving does not react to the policy, the best changes are about $-207$ and $+206$ (numerical illustration, not certified). In the crossed population saving is zero at every policy in the menu, and there is no such effect at all.
+
+\emph{Chosen numbers.} The sizes come from the share adjustments, which are centered at $200$ basis points. Without them (numerical illustration, not certified) the best changes are about $-423$ basis points and, on a menu of ten percent on each side, $+649$; on the menu of the theorem the crossed optimum is then at its end. If earnings of both groups are higher by about $.114$ or more, both populations have an increase as the best policy; if the claims are smaller than about $65$ percent of the stated size, both have a cut. These values are numerical illustrations, not certified. The same holds for the next statement. On the other public event, $ij=-1$, the signs are again opposite, but the crossed optimum is the end of the menu, so the word interior would be false there.
+
+\subsection{Saving, equilibrium and implementation}\label{sec:ownsteps}
+Write $\chi=1$ for the aligned and $\chi=0$ for the crossed population, and $f=f(x)$ for the log cost with $\lambda=\frac12$. A claim is worth $.75+.25\,c/F=1+.25(e^f-1)$ in wage units, because $\kappa W=F=ce^{-f}$.
+
+\begin{proposition}[Saving]\label{prop:saving}
+Let
+\[
+ \cash_\chi=1.08+\chi+.25\big(e^{f(x)}-1\big)
+\]
+be the cash of a claim holder. For every $|x|\le.05$ the unique optimal plan of a claim holder is
+\begin{equation}\label{eq:d1}
+ d_1=\frac{(\delta\cash_\chi-\beta)_+}{\beta(1+\delta)},\qquad d_t=0\quad(t\ge2).
+\end{equation}
+For $\chi=0$ this gives $d_1=0$. A worker without a claim never saves. The cap $d\le1$ does not bind.
+\end{proposition}
+\begin{proof}
+In wage units the budget is $h_t+\beta d_{t+1}=y_t+d_t$ with $y_t=1$ for $t\ge1$, where $y_0+d_0$ is the cash at date zero, and $\log C_t=\log W_t+\log h_t$, where $W_t$ does not depend on the worker's plan. Since $s\in(0,1)$, $|f(x)|\le|x|\le.05$. Hence $\cash_1\in[2.067,2.093]$ and $\cash_0\in[1.067,1.093]$, so $d_1\in[.381,.394]$ for $\chi=1$ and $\delta\cash_0<.875<\beta$.
+
+Let $\Lambda_0=1$ and let $\Lambda_t$ be the product of the discount factors $.8,.65,.8,.8,\dots$ up to date $t$. Let $(h,d)$ be the stated plan and $(h',d')$ any feasible adapted plan. Concavity of the logarithm and the budgets give, on every path,
+\[
+ \sum_{t\le n}\Lambda_t(\log h'_t-\log h_t)\le\sum_{t\le n-1}\Big(\frac{\Lambda_{t+1}}{h_{t+1}}-\frac{\beta\Lambda_t}{h_t}\Big)(d'_{t+1}-d_{t+1})
+-\frac{\beta\Lambda_n}{h_n}(d'_{n+1}-d_{n+1}).
+\]
+At $t=0$ the bracket is zero if $d_1>0$, because then $\beta(1+d_1)=\delta(\cash_\chi-\beta d_1)$. If $d_1=0$ it has the sign of $\delta\cash-\beta<0$, where $\cash$ is the cash of the worker ($\cash\le1.093$ in every such case), and $d'_1\ge0$. At $t=1$ it has the sign of $.65(1+d_1)-\beta\le.65(1.394)-.98<0$, and at $t\ge2$ the sign of $.8-\beta<0$; in both cases $d_{t+1}=0\le d'_{t+1}$. The last term is at most zero for $n\ge1$. So no partial sum is positive, and the limit exists in $[-\infty,0]$ because $h'_t$ is bounded above. This covers plans that save again at date one. Uniqueness follows from strict concavity of the logarithm: two optimal plans have the same consumption, hence the same deposits.
+\end{proof}
+
+\begin{proposition}[Equilibrium]\label{prop:ownequilibrium}
+Let $h_\chi=\cash_\chi-\beta d_1$. At date zero \eqref{eq:mixed} holds with the demand factor
+\begin{equation}\label{eq:q0}
+ q=1+\tfrac29\,(h_\chi-.92-\chi).
+\end{equation}
+The demand factor of date one is $q_1=1+\frac29d_1$, and it is one from date two on. Let $\phi_1$ be the value of $\phi$ at the base schedule. The quotes of date one solve \eqref{eq:stagg} at $\gh=g/(q_1\phi_1)$. In the aligned population $1.08\le q_1\le1.10$ on the menu; in the crossed one $q_1=1$. All rebates and the hours of the owners are positive on the menu and in all later years under the ordinary fiscal rule.
+\end{proposition}
+\begin{proof}
+At date zero the holders consume $h_\chi$ and the others $1.08-\chi$ wage units, so $\bar h=\frac12(h_\chi+1.08-\chi)$, and \eqref{eq:q} with $\eta=.8$ gives \eqref{eq:q0}. At date one the holders consume $1+d_1$ and the others $1$. From date two on all workers earn and consume one unit. The sticky quote of date zero is optimal by Proposition~\ref{prop:mixed}, since $x=0$ and $G=g$ were expected; the same holds in later mixed years, where $q=1$. Proposition~\ref{prop:staggered} covers the staggered years, and Lemma~\ref{lem:accounts} the owners.
+
+\emph{Rebates.} At date zero the rebate is $(Tq+\beta X)ce^{-f}-(1-T)G-B_0$, which is positive on the whole menu by an interval computation. At date one the face is $X/\Gamma_1$. The rebate per unit of scale is $T(g+q_1\phi_1\rho)-g+\beta X\phi_1\rho-B_1/u$ in every cell under the base schedule. It increases in $\rho$ and is smallest at $u=a$, so low news and a disaster are the worst case. There repayment requires
+\[
+ amJ\big[(Tq_1+\beta X)\rl-(1-T)g/\phi_1\big]\ge X .
+\]
+The left side increases in $q_1$ on $[1,1.10]$ (interval computation), and at $q_1=1$ the inequality is the one for the base schedule in \UFr{Theorem~1(a)}. In later years $q=1$, and the historical rebates are positive by the same theorem. \emph{Hours.} Total hours exceed those of the workers at date zero on the whole menu, and in all later years (interval computation). All these computations are in \prog{feedback.py}.
+\end{proof}
+
+At $x=0$ the holders in the aligned population have $\cash_1=2.08$, which gives $d_1=19/49$ and the fractions in the table above. Output is $Y=qc+g$. The mean new deposit per worker is $\frac12d_1$.
+
+\begin{lemma}[Implementation]\label{lem:implementation}
+Let
+\begin{equation}\label{eq:N}
+ \cN(q_1)=\frac12\sum_{\nw=.975,\,1.025}\frac1{\nw}\Big(q_1+\frac g{\phi_1\rho_\nw}\Big),
+\end{equation}
+where $\rho_\nw$ is $\rl$ or $\rh$ at $\gh=g/(q_1\phi_1)$. The price of a one-year nominal bill at date zero is $Q^{\mathrm n}=\beta ce^{-x}m\,\cN(q_1(x))$. The change of the nominal log rate is
+\[
+ I(x)=x-\log\frac{\cN(q_1(x))}{\cN(q_1(0))}.
+\]
+It does not depend on $G$, and $.98<I'(x)\le1$ for $|x|\le.05$. In the crossed population $I(x)=x$.
+\end{lemma}
+\begin{proof}
+From $P'Y'=\nw u$ and \eqref{eq:staggalloc}, $1/(P'F')=(g+q_1\phi_1\rho)/(\nw u\,\phi_1\rho)$ at date one. Since $\E[1/u]=m$, this gives $\E[1/(P'F')]=m\,\cN(q_1)$. With $PF=ce^{-x}$ and \eqref{eq:bills} the first formula follows, and the second is $-\log Q^{\mathrm n}$ minus its value at $x=0$. The deposit $d_1$ depends on $x$ and not on $G$, so $I$ does not depend on $G$. In the aligned population
+\begin{equation}\label{eq:q1prime}
+ q_1'=\frac29\cdot\frac\delta{\beta(1+\delta)}\cdot.25\,e^{f}s>0 ,
+\end{equation}
+and $.626<\cN'/\cN<.638$ for $1.08\le q_1\le1.10$; the program \prog{feedback.py} verifies this and $.98<I'$ on the menu. In the crossed population $q_1=1$ for all $x$.
+\end{proof}
+
+So $I$ is strictly increasing, and a choice of the nominal rate implements each $x$. By $I'>.98$ the interval $|I|\le.049$ lies in the image of $|x|\le.05$ in both populations.
+
+\subsection{Welfare and the proof of Theorem~\ref{thm:ownership}}\label{sec:ownproof}
+\begin{lemma}[Reduced welfare]\label{lem:ownwelfare}
+Divide the criterion by $\kappa$. For given $x$ it is strictly concave in $G$ with the maximizer
+\begin{equation}\label{eq:Gstar}
+ G_j(x)=\frac\psi{k_0\cL(x)}\in(.30,.36),
+\end{equation}
+and its value at this maximizer is, up to a constant,
+\begin{equation}\label{eq:V}
+ V(x)=-(1+\psi)f-k_0c\,q\,\cL_0-\psi\log\cL_0+\tfrac29\big[\log h_\chi+\delta\log(1+d_1)\big]+\cC(q_1),
+\end{equation}
+where $f,\cL_0,q,h_\chi,d_1,q_1$ are taken at $x$ and
+\begin{equation}\label{eq:C}
+ \cC(q_1)=\frac12\sum_{\rho\in\{\rl,\rh\}}\Big[\frac{\beta+.8\,\delta}{1.8}\log\rho-\beta k\,(g+q_1\phi_1\rho)\,\frac{\rho+1/\rho}2\Big].
+\end{equation}
+For $1.08\le q_1\le1.10$ one has $-.446<\cC'<-.429$ and $|\cC''|<.012$.
+\end{lemma}
+\begin{proof}
+\emph{Date zero.} The consumption of the owners is $F/\kappa$ and that of a worker is $h\,F/\kappa$, and all weights add up to $\kappa$. So the logarithms of consumption contribute $-f+\frac{.4}{1.8}\log h_\chi$ up to a constant; the consumption of workers without a claim, in wage units, does not change. The hours of the workers are fixed, so the owners supply every change of labor at the marginal cost $\kappa k_0$, and labor is $L=(qc+Ge^f)\cL_0$ by \eqref{eq:mixed}. Public services give $\psi\log G$. Only $-k_0Ge^f\cL_0+\psi\log G$ depends on $G$, which gives \eqref{eq:Gstar}. At the maximizer $k_0G\cL=\psi$ is constant and $\psi\log G_j=-\psi f-\psi\log\cL_0$ up to a constant.
+
+\emph{Date one.} The wage index is $u\phi_1\rho/\kappa$. It enters the utility of the owners with the weight $\beta$ and that of all workers with the weight $.8\,\delta$. The holders consume $1+d_1$ wage units, which gives $\frac{.4}{1.8}\delta\log(1+d_1)$. The owners bear the whole change of labor, which is $u(g+q_1\phi_1\rho)(\rho+1/\rho)/2$ by \eqref{eq:staggalloc}, at the marginal cost $\kappa k/u$. This gives \eqref{eq:C}. \emph{Later dates.} From date two on the distribution is the same for every $x$ and $G$. The ordinary rule issues the promise $X$, and quotes, wages and hours do not depend on the face of the debt. So later utilities do not depend on the decision. The bounds on $\cC'$ and $\cC''$ and the range of $G_j$ are interval computations (\prog{feedback.py}, Appendix~\ref{app:certificates}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ownership}]
+By Lemma~\ref{lem:ownwelfare} the problem is the maximization of $V$ on $[-.05,.05]$. The derivatives of $V$ are in Appendix~\ref{app:certificates}. Put $J_1=[-.023,-.017]$ for the aligned and $J_0=[.017,.023]$ for the crossed population. The program \prog{feedback.py} covers $[-.05,.05]$ by $200$ closed intervals. On each interval outside $J_\chi$, after subdivision where needed, the value of $V$ at the center plus half the width times the largest absolute slope is below the certified value at $x=-.02$ (aligned) or $x=.0216$ (crossed). Here $\cC(q_1(x))-\cC(q_1(0))$ is bounded by the interval for $\cC'$ times $q_1(x)-q_1(0)$, which is valid because both arguments lie in $[1.08,1.10]$. On $J_\chi$ one has $V''<-10.9$ in the aligned and $V''<-9.69$ in the crossed population, by a separate interval computation with the same formulas (Appendix~\ref{app:programs}). The first derivative is positive at the left and negative at the right end of $J_\chi$. So $V$ has exactly one maximizer, and it lies in the interior of $J_\chi$. Bisection of the derivative encloses it, and Lemma~\ref{lem:implementation} and \eqref{eq:Gstar} give the changes $I$ and the purchases in the table. The reference yield is $-\log(\beta cm\,\cN(q_1(0)))$. Since $I$ is increasing and $|I|\le.049$ lies in both images and contains both solutions, the same pairs are optimal on the menu $|I|\le.049$.
+\end{proof}
+
+\subsection{A transfer limit with one year of feedback}\label{sec:transfer}
+The two populations also differ in what the treasury can promise. Consider $x=0$ and $G=g$ at date zero. After both quotes are locked, the treasury pays an extra transfer to the owners and finances it by more debt. It keeps the ordinary rebate and $PF=c$. It may choose any issues and rebates and, in the later staggered years, any schedules in the legal box \eqref{eq:tax}, as functions of the public history, and it must repay in every state. The workers receive nothing from it. Put
+\begin{equation}\label{eq:U}
+ \cU(\gh,q_1)=amJ\big[(Tq_1+\beta K)\rl-(1-T)q_1\gh\big],\qquad K=K_{1.3},
+\end{equation}
+with $\rl$ and $J$ at $\gh$.
+
+\begin{proposition}[Transfer limit]\label{prop:transfer}
+In the economy of Section~\ref{sec:experiment} the largest extra transfer is
+\[
+ H=\beta c\,\big[\cU(\gh_m,q_1)-X\big],\qquad\gh_m=\frac g{q_1\phi_m},
+\]
+where $\phi_m$ is the value of $\phi$ at $G=g$, $r=\ell=b=0$, $v=.12$. All smaller transfers are feasible as well. It is $.129754$ goods, or $13.4148$ percent of own output, in the aligned population and $.104343$ goods, or $10.1915$ percent, in the crossed one. The numbers are computer-assisted, with exact rational arithmetic and outward rounding.
+\end{proposition}
+\begin{proof}
+The quotes of date zero are locked and $PF=c$, so $F=c$ and output do not move. The choices of the workers in wage units do not depend on the fiscal plan. So $q_1$ is the same number for every plan, and the demand factor is one from date two on.
+
+\emph{Upper bound.} Let $\phi_s$ be the value of $\phi$ under the schedule of date one and $\gh=G/(q_1\phi_s)$. At low news and a disaster, with $R\ge0$, \eqref{eq:gov} and \eqref{eq:staggalloc} give
+\[
+ B_1\le a\phi_s\big[Tq_1\rl-(1-T)q_1\gh+\beta\rl Z_2\big].
+\]
+The next year is again staggered with positive conditional probability, and then $Z_2\le K$ by Proposition~\ref{prop:limit}(a). Since $Z_1=B_1mJ/\phi_s$, this gives $Z_1\le\cU(\gh,q_1)$. For $1\le q_1\le1.10$ all legal schedules have $.39<\gh<.58$. On this range $\cU$ is strictly decreasing in $\gh$; the program \prog{feedback.py} verifies this on nineteen intervals. The smallest legal ratio is $\gh_m$. The proceeds of the first issue are $\beta cZ_1$, and the ordinary part is $\beta cX$. So the extra transfer is at most $H$.
+
+\emph{Attainment.} Choose the schedule with $\phi_m$ at date one, and afterwards the promise $K$ at every settlement with the schedule of Proposition~\ref{prop:limit}(b). With $Z_1=\cU(\gh_m,q_1)$ the rebate at low news and a disaster is zero. In a normal cell the tax can be lower by $.12$. The rebate of the worst normal cell after low news, divided by $\phi_m$, is at least
+\[
+ (1-a)\Big[(Tq_1+\beta K)\rl-(1-T)\frac g{\phi_m}\Big]-.12\Big(q_1\rl+\frac g{\phi_m}\Big),
+\]
+which exceeds $.00488$ in the aligned and $.0115$ in the crossed population. High news raises receipts and proceeds. The later years are covered by Proposition~\ref{prop:limit}(b), including mixed years, where $T-g\ge c(1-\beta)K$. A smaller first face relaxes every constraint.
+\end{proof}
+The limit is a test of feasibility under these rules, for additional transfers to owners only. It is not an estimate of fiscal space.
+
+\section{A recurrent economy with uninsured earnings}\label{sec:recurrent}
+
+The ownership example starts from a chosen initial pairing and lasts one year. The rest of the text studies an economy in which the distribution of earnings and deposits arises from uninsured risk and changes every year.
+
+\subsection{Earnings and saving}\label{sec:saving}
+The mass of workers is now $\eta=.2$, so $\kappa=1.2$. Deposits have the cap $\dm=.04$, and all workers have the discount factor $\delta=.8$ at every step. At dates zero and one every worker earns one wage unit, and accounts are empty at date zero. From date two on, one of three \emph{income states} is drawn every year, independently and with probability $1/3$ each:
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\hline
+State & Earnings of the workers in wage units & Mean\\\hline
+$\mathrm N$ & all earn $1$ & $1$\\
+$\mathrm H$ & $1.5$ with probability $\rb=12/35$, otherwise $.8$ & $1.04$\\
+$\mathrm U$ & $.8$ with probability $.36$, otherwise uniform on $[1.05,1.30]$ & $1.04$\\\hline
+\end{tabular}
+\end{center}
+The income state is independent of the regimes, the signs and all other shocks. We write $\nuU$ for the law of earnings in state $\mathrm U$ and $\nu$ for the equal mixture of the three laws. Given the public state, earnings are assigned to workers by personal draws, and we use the convention that frequencies in the continuum equal probabilities. In all transitions except from $\mathrm H$ to $\mathrm U$, the earnings of the next year are assigned independently of the worker's whole past. The transition from $\mathrm H$ to $\mathrm U$ is described in Section~\ref{sec:kernels}; there, too, the law of each worker's earnings given the worker's own past is $\nuU$. After every year in state $\mathrm N$ all accounts are empty, so the economy returns to its initial worker population again and again.
+
+Mixed years are followed by staggered years as before. The policy in mixed years after date zero is described in Section~\ref{sec:records}. Since log utility separates the wage index from consumption in wage units, and a worker cannot influence the wage index, the saving problem from date one on is stationary in wage units.
+
+\begin{lemma}[Saving rule]\label{lem:saving}
+The Bellman equation
+\[
+ V_{\mathrm w}(\cash)=\max_{0\le d'\le\dm}\Big\{\log(\cash-\beta d')+\delta\int V_{\mathrm w}(y'+d')\,\dd\nu(y')\Big\}
+\]
+has a unique bounded continuous solution on $[.8,1.54]$. It is concave and continuously differentiable, with $V_{\mathrm w}'=1/h$ and $h(\cash)=\cash-\beta\sigma(\cash)$, where the maximizer $\sigma$ is unique, continuous and nondecreasing. The function $h$ is nondecreasing and $1$-Lipschitz, so $0\le\sigma(\cash')-\sigma(\cash)\le(\cash'-\cash)/\beta$ for $\cash<\cash'$. Moreover $\sigma(\cash)=0$ if and only if $\cash\le t_0$, where
+\[
+ t_0=\frac\beta{\delta\int h^{-1}\dd\nu}\in(1.1152,1.274],
+\]
+and $\sigma(\cash)=\dm$ for $\cash\ge1.5$. A worker with unit earnings and any admissible account saves zero, also at date zero.
+\end{lemma}
+The proof is in Appendix~\ref{app:saving}. Workers with little cash save nothing because they cannot borrow, workers with much cash are at the cap, and those in between adjust continuously. Such a rule is not a polynomial in cash, and this will be the reason why finitely many moments are not enough.
+
+The demand factor \eqref{eq:q} of a year is
+\begin{equation}\label{eq:qrange}
+ q=\frac{1+\eta\int h(y+d)\,\dd\mu}\kappa,\qquad1\le q\le\frac{76}{75}.
+\end{equation}
+In state $\mathrm N$ the integral is $1+\int d\,\dd\mu$. In the other states it lies between $1.04-\beta\dm$ and $1.04+\dm$. The population $\mu$ and the number $q$ are public before the quotes of the year, and they do not depend on the technology $\theta$. At dates zero and one $q=1$.
+
+\subsection{How earnings are assigned after state H}\label{sec:kernels}
+In state $\mathrm H$ the high earners have cash of at least $1.5$ and save $\dm$, and the low earners have at most $.84$ and save nothing. So a share $\rb$ of the workers enters the next year with the account $\dm$ and all others with an empty account. If the next state is $\mathrm U$, an index $l\in\{0,1,2,\dots\}$ with probability $2^{-l-1}$ and an independent fair sign $\sg=\pm1$ are drawn after the deposits are made, and are public.
+
+\begin{lemma}[Assignment kernels]\label{lem:kernels}
+Let $e_l$ be measurable functions with $|e_l|\le1$ and $\int e_l\,\dd\nuU=0$. After a transition from $\mathrm H$ to $\mathrm U$ the rule
+\begin{equation}\label{eq:kernel}
+ \Pr(d=\dm\mid y,l,\sg)=\rb+\tfrac14\,\sg\,e_l(y)
+\end{equation}
+defines a worker population whose distribution of earnings is $\nuU$ and in which a share $\rb$ holds $\dm$ and the rest hold zero, for every $l$ and both signs. Averaged over $\sg$, each worker's earnings have the law $\nuU$ given the worker's whole past, whatever account the worker chose.
+\end{lemma}
+\begin{proof}
+Since $\rb-\frac14>0$ and $\rb+\frac14<1$, \eqref{eq:kernel} is a probability, and its mean under $\nuU$ is $\rb$. To realize it, draw the earnings of the previous high earners from the density $(\rb+\frac14\sg e_l)/\rb$ with respect to $\nuU$ and those of the previous low earners from $(1-\rb-\frac14\sg e_l)/(1-\rb)$. The groups are defined by the exogenous earnings of the previous year and not by the chosen account. Averaging over the sign gives $\nuU$ for each group.
+\end{proof}
+So the problem in Lemma~\ref{lem:saving} is the correct one for every worker, also for one who deviates, and the choice of the functions $e_l$ does not feed back on the saving rule. We fix them in Section~\ref{sec:moments}, from the law $\nuU$ alone. Nothing in Section~\ref{sec:records} depends on them.
+
+\section{Two technologies behind the same household records}\label{sec:records}
+
+We now give the recurrent economy two technologies: A with $\theta=3$ and B with $\theta=-\frac25$. On the event $ij=1$ the share weight is $\lambda=1$ in A and $\lambda=0$ in B. So a relative price of the sticky sector between $.5$ and $3.5$ percent above par meets an additional fall in its demand in A, and a relative price as far below par in B. Neither is visible for $|x|\le.005$.
+
+\subsection{Policy surprises in mixed years}\label{sec:surprises}
+At date zero $PF=c$ and $G=g$. In every later mixed year a pair $(x,G)$ is drawn after the sticky quote. Given the demand factor $q$ of the year, which is public before the quotes, the draw is independent of the signs $(i,j)$. Its law is a mixture of two parts with fixed positive weights. The first has a density on the rectangle $[-.005,.005]\times[.326,.334]$ and is implemented by the target $PF=ce^{-x}$. The second lies on the curve $G=G_{f,q}(x)$, $|x|\le.005$, with
+\begin{equation}\label{eq:Gfq}
+ G_{f,q}(x)=e^{-f(x)}\big[(qc+g)e^x-qc\big],
+\end{equation}
+and there nominal expenditure is fixed at $PY=qc+g$. The densities of the two parts, with respect to the uniform laws on the rectangle and in $x$, are proportional to
+\begin{equation}\label{eq:density}
+ \Big[s(x)\Big(q+\frac{Ge^{f(x)}}c\Big)\frac{1-e^{-x}}x\Big]^{-1},
+\end{equation}
+with the limit value at $x=0$. The law of the draw therefore depends on the worker distribution through $q$. It is the same for all $\theta$, because $s(x)=\frac12-2x$ for $|x|\le.005$.
+
+\begin{proposition}[Mixed years with surprises]\label{prop:surprises}
+Fix $q\in[1,76/75]$ and $\theta\in[-3,3]$. The function $G_{f,q}$ is strictly increasing with $G_{f,q}(-.005)\in(.325,.326)$ and $G_{f,q}(.005)\in(.334,.335)$. If the pair $(x,G)$ is drawn from the law above, $P_{\mathrm D}=1$ is the unique global best reply of a sticky firm.
+\end{proposition}
+\begin{proof}
+The curve follows from $P(qF+G)=qc+g$ and $P=e^{f-x}$. Its derivative is $e^{-f}[(qc+g)e^x(1-s)+qcs]>0$. The ends are enclosed by $[.325789,.325835]$ and $[.334184,.334230]$ for all $q$ in the range (\prog{distribution.py}).
+
+A variety that quotes $\xi$ sells $Y_{\mathrm D}\xi^{-E}$ with $Y_{\mathrm D}=YsP$. Its expected profit weighted by $1/F$ is
+\[
+ \E\Big[\frac{sY}F\big((1-T)\xi-k_0ce^{-x}\big)\xi^{-E}\Big],\qquad\frac YF=q+\frac{Ge^f}c,
+\]
+because $wP=k_0PF=k_0ce^{-x}$. For $|x|\le.005$ the weight does not depend on $(i,j)$. Averaging over the signs replaces $E$ by $8$. Since $k_0c=\frac78(1-T)$, the derivative at $\xi=1$ is $7(1-T)\,\E[(sY/F)(e^{-x}-1)]$. Under the density \eqref{eq:density} this is a multiple of the mean of $-x$ under the two uniform laws, which is zero for each part. For global optimality apply Lemma~\ref{lem:pricing} to the states $(i,j,x,G)$: the ratio in it is at most $\frac{25}{22}e^{.01}<\frac{49}{25}$.
+\end{proof}
+
+\begin{definition}[The household record]\label{def:record}
+The record contains the calendar, all shocks and announcements, the policy draws, all prices, orders, hours, wages, profits, tax receipts, rebates, bill prices and issues; the full history of earnings, consumption and deposits of every worker, and of consumption and hours of the owners; the distribution $\mu$ at every date; and all conditional forecasts of these entries. It does not contain $\theta$, and it does not contain sales at prices that nobody charged.
+\end{definition}
+
+\begin{theorem}[Same household records, same small responses]\label{thm:records}
+Consider the constructed recurrent economy of Sections~\ref{sec:recurrent} and~\ref{sec:surprises} with Assumption~\ref{ass:selection}, with technology A ($\theta=3$) or B ($\theta=-\frac25$), the same initial data and the same assignment kernels, which are fixed without reference to $\theta$. The joint law of the record is the same in A and B. For every public history, the responses of all recorded outcomes to a one-year change in a mixed year with $|x|\le.005$ and $|G-g|\le.004$ after the sticky quote are the same as well, also for changes at fixed nominal expenditure $PY=qc+g$. All rebates and the owners' hours are positive.
+\end{theorem}
+\begin{proof}
+Couple all public shocks, assignments and policy draws. The problem of a worker contains only $\beta$, $\delta$, $\dm$ and the law of earnings, so the saving rule is common. Suppose that the two economies agree through the settlement of year $t-1$; at $t=0$ this holds by the initial data. Then the population of year $t$ and its demand factor agree. If $t$ is mixed, $s$ and $f$ agree on $|x|\le.005$. Hence so do the density \eqref{eq:density}, the curve \eqref{eq:Gfq}, the draw, and by Proposition~\ref{prop:mixed} all prices, sales, hours and $F$. If $t$ is staggered, $v=0$ makes $D$ independent of $\theta$, and Proposition~\ref{prop:staggered} gives the same $\phi,\rl,\rh$ and $F$. In both cases $W=F/\kappa$, the consumption \eqref{eq:worker}, the deposits and the owners' hours agree. The laws of all later $F$ given the public history agree by the same steps. So $\E_t(1/F_{t+1})$, the bill prices, the issues $B_{t+1}=X/\E_t(1/F_{t+1})$ and the rebates agree. Rebates are positive by Lemma~\ref{lem:repayment} below, and hours by Lemma~\ref{lem:hours}.
+
+An intervention in the stated range changes only values of year $t$. It does so by the same functions of $(x,G,q)$ in both economies, and it leaves the deposits $d'$, the face $B_{t+1}$ and later years unchanged. By Proposition~\ref{prop:surprises} the range $|x|\le.005$ covers all purchases with $|G-g|\le.004$ at $PY=qc+g$.
+\end{proof}
+
+\begin{lemma}[Residual labor]\label{lem:hours}
+In the recurrent economy the owners' hours are strictly positive in every year, under historical policy, for all decisions with $|x|\le.05$ and $.30\le G\le.36$, and under flexible prices.
+\end{lemma}
+\begin{proof}
+The workers supply at most $1.04\,\eta u/(\kappa k_{(t)})<.2603\,u$. In a staggered year $L=\frac12Y(\rho+1/\rho)\ge Y>ug=.33\,u$. In a mixed year $L=Ye^f\cL_0$ with $\cL_0\ge.8$, since $e^{-x}\ge.8$, with $e^f\ge e^{-.05}$ and $Y\ge.96c+.30$. So $L>.717$. When the financing limits at date zero are tested, $Y=1$ and $L=.9$.
+\end{proof}
+
+\subsection{Repayment at every distribution}\label{sec:finance}
+A larger demand factor raises tax receipts, but it also changes prices and the value of the debt. The next two results say that the financing limits of the representative economy survive at the start, and that repayment holds at every distribution that is reached.
+
+\begin{lemma}[Repayment]\label{lem:repayment}
+Let $|\theta|\le3$. Suppose that the treasury issues the promise $K_\theta$ at every auction and uses the schedule of Proposition~\ref{prop:limit}(b) in every staggered year. Then all rebates are nonnegative at every demand factor that is reached. The same holds for the promise $X$ with the sixteen historical schedules, under sticky and under flexible prices, and then the rebates are positive. For a given schedule and cell and after low news let $R_\phi$ be the rebate of a staggered year divided by $u\phi$. Then
+\begin{equation}\label{eq:rebateslope}
+ \frac{\partial R_\phi}{\partial q}=\tau\rl-(\tau q+\beta Z)\frac{\gh\rl'}q-\frac{ZJ'\gh}{umJ^2q}\ \ge\ .34644
+\end{equation}
+for $1\le q\le76/75$, $.364\le\tau\le.626$, $X\le Z\le K_3$, $u\in\{a,1\}$ and $.44\le\gh\le.58$, where primes denote derivatives in $\gh$.
+\end{lemma}
+
+Let $\cH$ be the set of public histories at a bill auction at which year $t$ is announced to be staggered, all earnings of year $t$ equal one, and all accounts entering year $t$ are empty.
+
+\begin{lemma}[Upper bound on the first issue]\label{lem:upper}
+For every feasible plan $Z_t\le K_\theta$ on $\cH$. In particular the issue of date zero satisfies $Z_1\le K_\theta$.
+\end{lemma}
+Outside $\cH$ the demand factor is larger than one at some histories, and we do not compute the largest promise there. Both lemmas are proved in Appendix~\ref{app:finance}. The idea of the second one is that $\cH$ is reached again from itself with positive probability, together with low news and a disaster.
+
+\begin{proposition}[The first date]\label{prop:first}
+Take the economies A and B at date zero on the event $ij=1$. The natural-rate spread, the output gap, the financing limits
+\[
+ H_\theta=\beta c(K_\theta-X),\qquad H^{\mathrm G}_\theta=\frac{H_\theta}{1+\beta K_\theta}
+\]
+for an extra transfer to the owners and for an extra purchase, and the optima of the three problems ``rate alone'', ``purchases alone'' and ``joint choice'' are those of the economy with a representative household in \UFr{Theorem~3}, with the definitions, menus, timing and limits stated there and in \UFr{Theorem~2(c)}. So at this event the spread is $+456.69$ basis points in A and $-36.05$ in B, the output gap is $-1.3830$ and $+.2489$ log points, a transfer of $.169640$ can be financed in A and one of $.067083$ in B, and the best joint choice of the rate is $+199.02$ basis points in A and $-195.69$ in B.
+\end{proposition}
+\begin{proof}
+At dates zero and one $q=1$. So $F$ equals the consumption of the representative household at both dates, with sticky and with flexible prices, because the flexible quotes do not contain $q$. This gives the spread and the gap; the rebates under flexible prices are covered by Lemma~\ref{lem:repayment}. After both quotes are locked, $PY=1$ and private spending is $F=c$ for a transfer and $F=c-q'$ for a purchase $q'$. With $W=F/\kappa$ and zero saving the demand factor stays one. The proceeds are $\beta FZ_1$, with $Z_1\le K_\theta$ by Lemma~\ref{lem:upper}. This value is attained by Lemma~\ref{lem:repayment}, and a smaller $Z_1$ only relaxes repayment. The three objectives coincide with those of the representative economy by Proposition~\ref{prop:gain} below at $q=1$.
+\end{proof}
+This proposition says that nothing is lost when households are added. It adds nothing about distributions, because at the first date all workers are alike.
+
+\subsection{The best policy at every reachable distribution}\label{sec:later}
+\begin{proposition}[The gain]\label{prop:gain}
+In a mixed year with the demand factor $q\in[1,76/75]$, replace the policy draw, after the sticky quote and the signs, by an unanticipated pair $(x,G)\in[-.05,.05]\times[.30,.36]$ for one year. The sum with unit weights of the changes in expected discounted utility of the owners and of all workers, compared with $(0,g)$ and divided by $\kappa$, is
+\begin{equation}\label{eq:gain}
+ U_q(x,G)=-f(x)-k_0\big[(qc+Ge^{f(x)})\cL_0(x)-.9(qc+g)\big]+\psi\log(G/g).
+\end{equation}
+The change of the one-year nominal log rate is $x$. For given $x$ the best purchases are $G_j(x)=\psi/(k_0\cL(x))\in(.30,.36)$, independently of $q$.
+\end{proposition}
+\begin{proof}
+$C^{\mathrm o}=F/\kappa$, and every $C^i$ is proportional to $C^{\mathrm o}$ with a factor fixed by $(y,d)$. So all changes of log consumption equal $-f$, and the weights add up to $\kappa$. The hours of the workers are fixed, and the owners supply the change of labor at the marginal cost $\kappa k_0$. Public services give $\kappa\psi\log(G/g)$. Continuation values do not change: the deposits $\sigma(y+d)$ and the face $X/\E(1/F')$ do not depend on the current $F$ or $G$, and the quotes, $F'$, wages and hours of the next year depend only on the next population, schedule and shocks. The current rebate goes to the owners and is positive by the bound \eqref{eq:mixedcash} in Appendix~\ref{app:finance}. The change of the nominal rate is $x$, because $PF=ce^{-x}$ and $\E[1/(P'F')]$ is unchanged. For given $x$, \eqref{eq:gain} is strictly concave in $G$, and the range of $G_j$ is an interval computation.
+\end{proof}
+
+Put $V_q(x)=U_q(x,G_j(x))$ and $V_1=V_{q=1}$. Then
+\begin{equation}\label{eq:Vq}
+ V_q(x)=V_1(x)-k_0c(q-1)(\cL_0(x)-.9).
+\end{equation}
+
+\begin{theorem}[Opposite policies at every reachable distribution]\label{thm:later}
+Take the constructed recurrent economy, a mixed year on the event $ij=1$ of probability $1/2$, and the decision, menu and criterion of Proposition~\ref{prop:gain}. For each $q\in[1,76/75]$ the optimal pair is unique and interior.
+\begin{enumerate}[label=(\alph*)]
+\item In A the optimal change of the nominal log rate lies in $(.0198,.0203)$ and optimal purchases exceed $g$. In B the change lies in $(-.0198,-.0192)$ and purchases are below $g$.
+\item In both economies the optimal rate change $x^*$ is strictly increasing in $q$, with
+\begin{equation}\label{eq:slope}
+ \frac{\dd x^*}{\dd q}=\frac{k_0c\,\cL_0'(x^*)}{V_q''(x^*)}>0 .
+\end{equation}
+\end{enumerate}
+Each rate change is measured from the yield that the same population has without the intervention, given the announced environment of the next year. The proof is computer-assisted, with exact rational arithmetic and outward rounding.
+\end{theorem}
+\begin{proof}
+For fixed $x$ and $x'$ the difference $V_q(x)-V_q(x')$ is affine in $q$ by \eqref{eq:Vq}. Let $\varkappa=1$ in A and $\varkappa=-1$ in B, and $J=\{x:.017\le\varkappa x\le.023\}$. The program \prog{distribution.py} shows at $q=1$ and at $q=76/75$ that $V_q(.02\varkappa)$ exceeds an upper bound of $V_q$ on every interval of length $.0005$ in the menu outside $J$. Affinity extends this to all $q$ between. On $J$ one has $V_q''<-12$ for all $q$ in the range, and the first derivatives at the ends of $J$ and at the ends of the narrower interval in (a) point inward. So there is one maximizer, and it lies in the narrower interval. On that interval $\cL_0'<0$ and $\varkappa(G_j-g)>0$. The implicit function theorem applied to $V_q'(x^*)=0$ gives \eqref{eq:slope}.
+\end{proof}
+
+The other event is covered as well.
+\begin{corollary}[All four cells]\label{cor:cells}
+In each public cell the share weight is $\lambda=1$ (A, $ij=1$), $0$ (B, $ij=1$), $0$ (A, $ij=-1$) and $4/17$ (B, $ij=-1$). In each cell and for every $q\in[1,76/75]$ the optimal pair of Theorem~\ref{thm:later} is unique and interior, and the optimal rate change is strictly increasing in $q$. It is positive with $G>g$ for $\lambda=1$ and negative with $G<g$ for $\lambda\in\{0,4/17\}$. At the ends of the range of $q$ the optimal rate changes, in basis points, lie in
+\begin{center}\small\upshape
+\begin{tabular}{@{}lcrr@{}}
+\hline
+Economy and event & $\lambda$ & $q=1$ & $q=76/75$\\\hline
+A, $ij=1$ & $1$ & $[199.01,199.02]$ & $[200.83,200.84]$\\
+B, $ij=1$ & $0$ & $[-195.70,-195.69]$ & $[-193.89,-193.88]$\\
+A, $ij=-1$ & $0$ & $[-195.70,-195.69]$ & $[-193.89,-193.88]$\\
+B, $ij=-1$ & $4/17$ & $[-194.84,-194.83]$ & $[-192.46,-192.45]$\\\hline
+\end{tabular}
+\end{center}
+So on $ij=-1$ both economies cut the rate and lower purchases. The proof is computer-assisted, with exact rational arithmetic and outward rounding.
+\end{corollary}
+\begin{proof}
+The two adjustments in \eqref{eq:share} have disjoint supports, so on each half line one amplitude, $\gamma\lambda$ or $\gamma(1-\lambda)$, applies. The proof of Theorem~\ref{thm:later} repeats with the program \prog{states.py}: all rates outside $J$ are excluded at both ends of the range of $q$, and on sixty intervals that cover $J$ one has $V_q''<-7$, $\cL_0'<0$ and $\varkappa(G_j-g)>0$ for all $q$, with $\varkappa=1$ for $\lambda=1$ and $\varkappa=-1$ otherwise. Bisection gives the table.
+\end{proof}
+
+\subsection{What these results say and what they do not say}\label{sec:recordlimits}
+An observer who follows every worker for ever and knows the exact effect of every small policy change cannot tell A from B. The two economies nevertheless disagree about the best large policy on one of two equally likely events. The reason is not a hidden feature of the households. Their rules and histories are the same in A and B, so household data contain no information about what separates the two. What is missing is how buyers react to relative prices outside the observed range, and this belongs to the suppliers' side. The limits are those of the representative economy \UFp{Section~7}. The size near $200$ basis points is the place where the unseen adjustment of demand was put. The opposite signs need a common slope of the share near $-2$ (numerical illustration, not certified), which is visible in the record. ``Small'' means changes for one year, in a mixed year, after the sticky quote, up to $50$ basis points and $.4$ points of purchases. Neither economy has a floor on the nominal rate. On the other event the two economies agree on the direction. The distribution of households changes the size of the best policy but never its direction: over the whole range of $q$ the best rate change moves by an amount in $[1.81,1.83]$ basis points in A and in $[1.80,1.82]$ in B on $ij=1$, and in $[2.37,2.39]$ in B on $ij=-1$, while the best changes in the two technologies differ on $ij=1$ by an amount in $[394.70,394.72]$ basis points at $q=1$.
+
+\section{Finitely many moments}\label{sec:moments}
+
+We stay in the recurrent economy and fix one of the two technologies. The question is now which summary of the joint distribution of earnings and deposits determines spending and the best policy.
+
+\subsection{Every finite order leaves a difference}\label{sec:order}
+Fix the functions in \eqref{eq:kernel} as follows. Let $e_0=.5625$ on $[1.05,1.30]$ and $e_0=-1$ at $.8$; its mean under $\nuU$ is $.64(.5625)-.36=0$. For $l\ge1$ let $e_l$ be the orthogonal polynomial of degree $l$ for $\nuU$, with positive leading coefficient, divided by its largest absolute value on the support. All these functions are fixed before any saving rule is computed. They exist for all $l$ because the support of $\nuU$ is infinite.
+
+Write
+\begin{equation}\label{eq:Delta}
+ \Delta(y)=\sigma(y+\dm)-\sigma(y)
+\end{equation}
+for the additional saving that an account $\dm$ causes at earnings $y$.
+
+\begin{theorem}[Finitely many moments do not determine demand or the best policy]\label{thm:moments}
+In the constructed recurrent economy of Sections~\ref{sec:recurrent} and~\ref{sec:records}, with technology A or B, for every integer $n\ge0$ there are two worker populations, reached with positive probability from the same history in a mixed year with $ij=1$, such that
+\begin{enumerate}[label=(\alph*)]
+\item their distributions of earnings and of accounts, in wage units, coincide;
+\item $\int d^{\,i}y^j\,\dd\mu$ coincides for all $i\ge0$ and $0\le j\le n$, and so all joint moments through total degree $n+1$ coincide;
+\item at every common policy $(x,G)$ aggregate expenditure differs;
+\item the optimal rate changes, each measured from the population's own yield without intervention, differ, with the menu and the criterion of Proposition~\ref{prop:gain}.
+\end{enumerate}
+The accounts in these populations take the two values $0$ and $\dm$. For $n\ge1$ the proof does not identify the pair explicitly, and it gives no lower bound for the differences. Part (d) is computer-assisted through Theorem~\ref{thm:later}.
+\end{theorem}
+\begin{proof}
+\emph{A suitable kernel.} By Lemma~\ref{lem:saving}, $\Delta$ is continuous, and it vanishes on $(1.05,t_0-\dm)$, an interval of positive length. It is not zero $\nuU$-almost everywhere, since its integral over $[1.05,1.30]$ is positive by Lemma~\ref{lem:exact} below. So on $[1.05,1.30]$ it does not coincide almost everywhere with a polynomial. Let $n\ge0$ and suppose that $\int e_l\,\Delta\,\dd\nuU=0$ for all $l>n$. Then $\Delta$ minus its $L^2(\nuU)$ projection on the polynomials of degree at most $n$ is orthogonal to every polynomial. It is continuous, and polynomials are dense in the continuous functions on a compact interval, so it is zero, a contradiction. Hence for infinitely many $l>n$
+\begin{equation}\label{eq:kernelchoice}
+ \int e_l\,y^j\,\dd\nuU=0\quad(0\le j\le n),\qquad\int e_l\,\Delta\,\dd\nuU\ne0 .
+\end{equation}
+
+\emph{Moments and demand.} Fix such an $l$ and compare the populations with $\sg=1$ and $\sg=-1$. Part (a) is Lemma~\ref{lem:kernels}. For $i\ge1$ the difference of $\int d^{\,i}y^j\,\dd\mu$ is $\frac12\dm^{\,i}\int e_l\,y^j\,\dd\nuU=0$ for $j\le n$. The mean of the new deposits differs by
+\begin{equation}\label{eq:savinggap}
+ \tfrac12\int e_l\,\Delta\,\dd\nuU\ne0 .
+\end{equation}
+By \eqref{eq:qrange} the demand factor differs by $-\eta\beta/\kappa$ times this number, because $h=\cash-\beta\sigma$ and the mean of cash is the same. At a common action $F=ce^{-f(x)}$ is the same in both populations and $Y=qF+G$ differs. This is (c). Part (d) follows from (c) and Theorem~\ref{thm:later}(b).
+
+\emph{Both populations are reached.} Year two is staggered with income state $\mathrm H$ with probability $\frac34\cdot\frac13$. Year three is then mixed with income state $\mathrm U$ with probability $\frac14\cdot\frac13$. Given this, the index $l$ and the sign have probability $2^{-l-2}$. So each population occurs in a mixed year three with probability $2^{-l-2}/48$, and with $ij=1$ with half of that probability.
+\end{proof}
+
+Three remarks on the statement. First, it concerns the distribution among workers. The incomes of the owners differ between the two populations, because output differs. Second, it excludes an \emph{exact} replacement of the distribution by a fixed finite list of ordinary moments. It does not exclude other finite summaries: the demand factor $q$ itself is one number, and it is enough for current spending and the best rate change once the saving rule is known. Third, it is what exact aggregation theory leads one to expect, since a saving rule with a flat part is not a polynomial (Section~\ref{sec:lit}).
+
+\subsection{The largest gap}\label{sec:gap}
+How large can the difference be? Keep the law $\nuU$, the two possible accounts and the share $\rb$ of holders, and allow all assignments with these marginals. The next result is general; it does not use the numbers of the economy. In this subsection $p$ denotes a polynomial, and $\cP_n$ is the set of polynomials of degree at most $n$.
+
+\begin{proposition}[Largest saving gap]\label{prop:gap}
+Let $\nu_0$ be a probability law with compact support in $\R$, $0<r_0<1/2$ and $\Delta\in L^1(\nu_0)$. Let $\cG_n$ be the supremum of $|\int(\pi_1-\pi_2)\Delta\,\dd\nu_0|$ over measurable $\pi_1,\pi_2$ with values in $[0,1]$, $\int\pi_i\,\dd\nu_0=r_0$ and $\int\pi_1y^j\,\dd\nu_0=\int\pi_2y^j\,\dd\nu_0$ for $0\le j\le n$. The supremum is attained, and
+\begin{equation}\label{eq:gap}
+ \cG_n=\inf_{p\in\cP_n,\;t\ge0}\Big[2r_0t+\int(|\Delta-p|-t)_+\,\dd\nu_0\Big],\qquad
+ 2r_0\,e_n^*\le\cG_n\le e_n^*,\quad e_n^*=\inf_{p\in\cP_n}\|\Delta-p\|_{L^1(\nu_0)} .
+\end{equation}
+If $\Delta$ is not $\nu_0$-almost everywhere a polynomial of degree at most $n$, then $\cG_n>0$. If $\Delta$ is continuous, then $\cG_n\to0$.
+\end{proposition}
+\begin{proof}
+\emph{Differences of assignments.} Let $\pi=\pi_1-\pi_2$. It annihilates $\cP_n$ and satisfies $|\pi|\le1$ and $\int|\pi|\,\dd\nu_0\le2r_0$. Conversely let $\pi$ have these properties. Its positive and negative parts have the same integral $\alpha\le r_0$. Add the function $(r_0-\alpha)(1-|\pi|)/(1-2\alpha)$ to both parts. The two results are admissible, since $\alpha\le r_0<\frac12$, and their difference is $\pi$. So $\cG_n$ is the supremum of $\int\pi\Delta\,\dd\nu_0$ over all such $\pi$.
+
+\emph{Minimax.} Let $\mathcal K$ be the set of $\pi\in L^\infty(\nu_0)$ with $|\pi|\le1$ and $\int|\pi|\,\dd\nu_0\le2r_0$. It is convex and weak-star compact: it is a weak-star closed subset of the unit ball, since $\int|\pi|=\sup\{\int\pi g:|g|\le1\}$. The function $(\pi,p)\mapsto\int\pi(\Delta-p)\,\dd\nu_0$ is affine in each variable. It is weak-star continuous in $\pi$, because $\Delta-p$ is in $L^1$, and continuous in $p$ for the norm of $L^1(\nu_0)$, because $|\pi|\le1$. The set $\cP_n$ is convex. The minimax theorem of \citet{sion1958}, which needs only one of the two sets to be compact, gives $\max_{\mathcal K}\inf_{\cP_n}=\inf_{\cP_n}\max_{\mathcal K}$. The inner infimum on the left is $\int\pi\Delta\,\dd\nu_0$ if $\pi$ annihilates $\cP_n$ and minus infinity otherwise. So the left side is $\cG_n$, and it is attained.
+
+\emph{The formula.} For given $p$ the maximum over $\mathcal K$ places $|\pi|=1$ on the part of mass $2r_0$ where $|\Delta-p|$ is largest, with the sign of $\Delta-p$ and a fractional weight at ties. Its value is $\inf_{t\ge0}[2r_0t+\int(|\Delta-p|-t)_+\,\dd\nu_0]$, attained at the corresponding quantile $t$.
+
+\emph{Bounds.} Taking $t=0$ gives the upper bound. Since $2r_0<1$ and $(v-t)_++t\ge v$, the bracket in \eqref{eq:gap} is at least $2r_0\int|\Delta-p|\,\dd\nu_0$, which gives the lower bound. The space $\cP_n$ is finite-dimensional and so closed in $L^1(\nu_0)$, which gives $\cG_n>0$ if $\Delta$ is not in it. If $\Delta$ is continuous, uniform approximation by polynomials gives $e_n^*\to0$.
+\end{proof}
+The formula is an application of the known duality of best $L^1$ approximation; the additional number $t$ comes from the fixed share of holders. The atom of $\nuU$ at $.8$ is the reason why fractional weights are needed.
+
+\begin{remark}[The maximizing pair can occur in an economy]\label{rem:triples}
+If $(\pi_1,\pi_2)$ attains $\cG_n$ for $\nu_0=\nuU$ and $r_0=\rb$, and $0<2\varepsilon<\rb$, assign $\pi_1$ and $\pi_2$ with probability $\varepsilon$ each and $\pi_3=(\rb-\varepsilon(\pi_1+\pi_2))/(1-2\varepsilon)$ otherwise. Then $0<\pi_3\le\rb/(1-\rb)<1$, $\int\pi_3\,\dd\nuU=\rb$, and the average of the three is $\rb$ at every income. So each worker's law of earnings and the saving rule are unchanged. This is another economy, with the same saving rule and the same range of $q$, and not the one of Theorem~\ref{thm:moments}. The kernels $e_l$ need not attain $\cG_n$.
+\end{remark}
+
+\subsection{How large the effect is}\label{sec:size}
+From here on $\cG_n$ refers to $\nu_0=\nuU$, $r_0=\rb$ and the function \eqref{eq:Delta}.
+
+\begin{lemma}[Exact gap from the marginals alone]\label{lem:exact}
+\begin{enumerate}[label=(\alph*)]
+\item $\sigma(\cash)=\dm$ for $\cash\ge1.30$.
+\item $\int\Delta\,\dd\nuU=.004096$. The two populations of the kernel $e_0$ have mean new deposits that differ by exactly $18/15625=.001152$, demand factors that differ by $147/781250=.00018816$, and, at $x=0$ and $G=g$ in a mixed year, output that differs by $9849/78125000$, about $.00012607$. The population with $\sg=1$ saves more and has the lower demand factor.
+\item $\cG_n\le\cG_0=.004096$ for every $n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) At $\cash=1.30$ the derivative of the objective at $d'=\dm$ is $\delta\int h(y+\dm)^{-1}\dd\nu(y)-\beta/(1.30-\beta\dm)$. Since $h(v)\le v$, the integral is at least
+\[
+ \tfrac13\Big[\tfrac1{1.04}+\tfrac{1-\rb+.36}{.84}+\tfrac{\rb}{1.54}+2.56\log\tfrac{1.34}{1.09}\Big]>.97455,\qquad\log\tfrac{134}{109}\ge2\big(v+\tfrac{v^3}3\big),\quad v=\tfrac{25}{243},
+\]
+while $\beta/(\delta(1.30-\beta\dm))<.97161$. The derivative is positive, so $\sigma(1.30)=\dm$ by concavity, and $\sigma=\dm$ above by monotonicity.
+
+(b) Since $\sigma=0$ on $[.8,1.09]$, $\Delta(.8)=0$ and
+\[
+ \int_{1.05}^{1.30}\Delta\,\dd y=\int_{1.30}^{1.34}\sigma\,\dd v-\int_{1.05}^{1.09}\sigma\,\dd v=(.04)^2 .
+\]
+Multiply by the density $2.56$. For $e_0$ the difference \eqref{eq:savinggap} is $\frac12(.5625)(.004096)$. Multiply by $\eta\beta/\kappa$ for the demand factor and by $c$ for output.
+
+(c) $\Delta\ge0$, so $|\int\pi\Delta\,\dd\nuU|\le\int\Delta\,\dd\nuU$ whenever $|\pi|\le1$. For equality at $n=0$ let $t_1$ be the smallest cash with $\sigma=\dm$. By the formula for $\cM'$ in Appendix~\ref{app:order}, $t_1-t_0\le2.338\,\dm$. So $\{\Delta>0\}\subset(t_0-\dm,t_1)\subset(1.05,1.30)$ has $\nuU$-mass at most $.3418<\rb$. Put $\pi=1$ on this interval and $\pi=-1$ on a set of equal mass where $\Delta=0$, with a fractional weight at the atom if needed. This $\pi$ is admissible.
+\end{proof}
+
+\begin{corollary}[Size of the effect on the rate change]\label{cor:size}
+On $ij=1$ the optimal rate changes of the two populations of the kernel $e_0$, each measured from the population's own reference yield, differ by an amount in $[.0253,.0261]$ basis points in A and in $[.0253,.0259]$ in B. No pairing of the two marginals moves the optimal rate change on $ij=1$ by more than $.093$ basis points. This is not a bound for the level of the rate. The proof is computer-assisted, with exact rational arithmetic and outward rounding.
+\end{corollary}
+\begin{proof}
+For $1\le q\le76/75$ the slope \eqref{eq:slope} lies in $[134.99,138.16]$ basis points per unit of $q$ in A and in $[134.72,137.32]$ in B (interval computation, Appendix~\ref{app:programs}). The demand factors differ by $.00018816$ for $e_0$ and by at most $(\eta\beta/\kappa)(.004096)<.00066902$ for any pairing.
+\end{proof}
+The kernel $e_0$ matches the two marginals only, and not further moments.
+
+\begin{proposition}[The order of the gap]\label{prop:order}
+There are constants $0<c_1\le c_2$ with $c_1n^{-2}\le\cG_n\le c_2n^{-2}$ for all $n\ge1$. Moreover $\liminf_nn^2\cG_n\ge.0015$.
+\end{proposition}
+The proof is in Appendix~\ref{app:order}. The order comes from the kinks of the saving rule, at the point where workers start to save and at the point where they reach the cap. This is the order for the best assignment. The proof does not compute $c_2$. For the kernels $e_l$ it gives only the upper bound $\cG_{l-1}$ for the saving gap \eqref{eq:savinggap}.
+
+As a numerical illustration, not certified, the largest gap and the largest effect on the optimal rate change on $ij=1$ in A are
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\hline
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ & $10$ & $20$ & $40$\\\hline
+$1000\,\cG_n$ & $4.096$ & $3.87$ & $3.02$ & $2.85$ & $1.15$ & $.36$ & $.078$ & $.028$\\
+Basis points & $.091$ & & & & $.026$ & $.008$ & & $.0006$\\\hline
+\end{tabular}
+\end{center}
+In the same illustration $t_0$ is about $1.20244$, and the two populations of the kernel $e_0$ have the demand factors $1.007740$ and $1.007928$.
+
+\subsection{Rate changes and rate levels}\label{sec:levels}
+Theorem~\ref{thm:moments} and Corollary~\ref{cor:size} are about the change of the rate. If state $\mathrm N$ is announced for the next year, the levels differ by more, because more saving today means more demand tomorrow and with it a different reference yield.
+
+\begin{proposition}[Levels]\label{prop:levels}
+Let two of the populations of Theorem~\ref{thm:moments} with the same index $l$ and different mean new deposits be in a mixed year at the same $ij$, and let the income state $\mathrm N$ be announced for the next year. Then the population that saves less has the higher nominal reference yield and the higher optimal rate change, hence the higher optimal nominal rate. For the kernel $e_0$ the reference yields differ by an amount in $[1.274,1.287]$ basis points. For any pairing of the two marginals they differ by at most $4.58$ basis points. The numbers are computer-assisted, with exact rational arithmetic and outward rounding.
+\end{proposition}
+\begin{proof}
+The next year is staggered with the base schedule and $N=1$. With $q'$ its demand factor and $\gh=g/(q'\phi)$, Proposition~\ref{prop:staggered} gives $1/(P'F')=(q'+g/(\phi\rho_\nw))/(u\nw)$. At $x=0$, $PF=c$, so the reference bill price is $\beta cm$ times the mean over $\nw$ of $(q'+g/(\phi\rho_\nw(\gh)))/\nw$. The derivative of $q'+g/(\phi\rho_\nw)$ in $q'$ is $1+\gh^2\rho_\nw'(\gh)/\rho_\nw^2\ge.996$ for $.44\le\gh\le.58$ (interval computation). So the reference yield is strictly decreasing in $q'$.
+
+In state $\mathrm N$ workers do not save, so $q'=(1+\eta(1+\int d'\,\dd\mu))/\kappa$. The population with the larger mean new deposit has the larger $q'$ and the lower reference yield. It has the smaller current $q$, hence the smaller $x^*$ by Corollary~\ref{cor:cells}. Deposits do not react to $x$, so the optimal level is the reference yield plus $x^*$. For the sizes, the mean new deposits differ by $.001152$ for $e_0$ and by at most $.004096$ for any pairing, and the derivative of the logarithm of the reference bill price in $q'$ lies in $[.6637,.6700]$.
+\end{proof}
+So in the explicit example the reference yields differ by about $1.3$ basis points and the optimal changes on $ij=1$ by about $.026$. We make this statement only for the case in which state $\mathrm N$ is announced.
+
+\section{Scope and what stays open}\label{sec:open}
+
+\paragraph{Constructed economies.} All numbers were chosen. None is an estimate, and the sizes are not predictions for any country. The theorems show what can happen. They do not say how often it does.
+
+\paragraph{The ownership result.} It needs an extreme initial pairing, a one-year decision, a chosen criterion and a chosen feature of demand (Section~\ref{sec:ownlimits}). The distribution returns to a common point after one year, because the discount factor of the workers is low for one year. We do not estimate how strongly claims and earnings are sorted in actual economies, and we do not show persistent feedback from policy to the distribution of wealth.
+
+\paragraph{The market structure of the recurrent economy.} A deposit indexed to the wage, log utility and the exclusion of workers from public bills separate the saving problem from policy. Current demand depends on the distribution, but the distribution of the next year does not react to a policy of this year. The owners alone price the public debt, receive the rebates and supply the labor that changes. None of these properties follows from incomplete markets as such.
+
+\paragraph{Moments.} The result concerns ordinary moments and exact equality. The effect on the best rate change on $ij=1$ is at most $.093$ basis points, far below anything that a central bank could act on. We have no example in which populations with many equal moments need policies that differ by a relevant amount. In the example with a large difference, that of Theorem~\ref{thm:ownership}, only the two separate distributions are equal. The mixed moments differ.
+
+\paragraph{What to measure.} In the ownership example one number, the share of the claims held by high earners, closes the gap that two separate files leave. In the recurrent economy the saving rule tells which conditional positions need to be measured and how to weight them. Complete household data can settle these questions and still leave open how firms and buyers behave at prices that have not been seen.
+
+\paragraph{What was assumed about prices and policy.} In mixed years we select a reference quote among the symmetric equilibria (Assumption~\ref{ass:selection}). Future policy rules are committed. There is no floor on the nominal rate, except in Remark~\ref{rem:yields}. Policies are changes for one year and not permanent rules.
+
+\paragraph{The open question.} Can the same reversals occur when all households have access to ordinary assets and policy changes the distribution of wealth for a long time? Such a result would have to match household records and small experiments across technologies, price the whole repayment plan, and compare welfare including all later redistribution. The two economies here establish separate parts of this.
+
+\section{Related literature}\label{sec:lit}
+
+\paragraph{Redistribution and monetary policy.} \citet{auclert2019} shows that, to first order and for a transitory change, the redistributive channels of monetary policy are governed by covariances, across households, between marginal propensities to consume and exposures to income, inflation and the real interest rate. A covariance is a property of the joint distribution. So his formula already says that separate distributions are not enough for the response of consumption. \citet{doepkeschneider2006} document who gains and who loses from inflation through nominal positions. \citet{auclertrognlie2018} relate the effect of a change in the income distribution on output to a covariance of income and spending propensities. \citet{patterson2023} studies how the matching of workers with high spending propensities to jobs with cyclical earnings amplifies recessions, compared with a benchmark in which all workers are equally exposed. Of the works that we found, this is the closest exercise. \citet{werning2015} and \citet{kaplanetal2018} study aggregate demand and monetary transmission with incomplete markets, and \citet{auclertetal2021} develop methods to compute such economies. Theorem~\ref{thm:ownership} is a variant of this message for a policy choice: the pairing alone, with technology and both separate distributions fixed, changes the sign of both optimal instruments. In our search we did not find this construction in earlier work.
+
+\paragraph{Optimal policy with heterogeneous households.} \citet{bhandarietal2021}, \citet{acharyaetal2023}, \citet{davilaschaab2023}, \citet{legrandetal2026} and \citet{mckaywolf2026} study optimal monetary, or monetary and fiscal, policy with unequal households, and \citet{mckaywolfjep2023} survey monetary policy and inequality. \citet{legrandetal2026} find that in an economy with sticky prices optimal monetary policy implements price stability when fiscal policy is set optimally, while with sticky wages price inflation moves more. Our example has no tax that could undo the pairing of claims and earnings. We study one decision for one year with a stated criterion and do not solve for an optimal rule.
+
+\paragraph{Household evidence and aggregate effects.} \citet{wolf2023} starts from the well-known fact that evidence from households does not by itself give effects in general equilibrium. He gives conditions under which it can be combined with time-series evidence on fiscal multipliers to obtain them. \citet{mckaywolf2023} obtain policy counterfactuals from the effects of policy shocks in linear models and note that, because of linearity, their results do not in general give globally valid counterfactuals. Theorem~\ref{thm:records} is a variant of these two observations. Even the complete histories of all households, together with exact small responses, leave the ranking of large interventions open, because the unresolved part concerns the suppliers and not the households. The logical content beyond the representative economy of \UF{} is that the household block is common to the two technologies. In our search we did not find this construction in earlier work.
+
+\paragraph{Exact aggregation.} \citet{gorman1953,gorman1961} gives conditions under which aggregate demand does not depend on the distribution of resources. \citet{lau1982} characterizes, as his theorem is reported in later work, the demand rules for which the distribution matters only through finitely many statistics: individual demand must be a finite sum of products of a function of prices and a function of the individual characteristics. \citet{heinekeshefrin1988} study a condition of this kind, the finite basis property, and what it implies for individual demand. \citet{stoker1984} treats aggregation when the family of distributions is restricted, \citet{blundellstoker2005} survey heterogeneity and aggregation, and \citet{kirman1992} discusses what a representative individual represents. If the statistics are ordinary moments, the functions of the characteristics are powers and products, so the rule must be a polynomial in them. A saving rule with a binding borrowing limit is not a polynomial. So exact aggregation theory leads one to expect that no finite list of ordinary moments is enough. Theorem~\ref{thm:moments} is a variant of this known fact: the worker populations have the same separate distributions in wage units, are reached in a mixed year of one equilibrium, and differ in the best rate change, though by very little. In our search we did not find this construction in earlier work.
+
+\paragraph{Approximate aggregation.} \citet{krusellsmith1998} show that few statistics of the wealth distribution forecast aggregates very well in their economy. \citet{reiter2009} and \citet{alganetal2014} treat numerical methods for economies with many households. Our result is about exact equality and does not contradict good approximations; the bounds in Section~\ref{sec:size} point in the same direction. The saving problem belongs to the tradition of \citet{bewley1977}, \citet{huggett1993}, \citet{aiyagari1994} and \citet{carroll1997}, and \citet{kaplanviolante2014} show how the liquidity of assets matters for spending.
+
+\paragraph{Moments and approximation.} Proposition~\ref{prop:gap} applies the classical duality between the distance to a subspace and the functions that annihilate it, here for approximation by polynomials in $L^1$. On best $L^1$ approximation in general see \citet{pinkus1989}. A related duality, between laws with equal moments and uniform approximation by polynomials, is a standard tool in statistics \citep{wuyang2020}. The Fr\'echet--Hoeffding bounds describe what two marginal distributions say about a joint one; see \citet{rueschendorf2013} on uncertainty about dependence, \citet{villani2003} and \citet{galichon2016} on optimal transport, and \citet{manski2003} on partial identification.
+
+\paragraph{Other work by the author.} This text is Paper~X of the series \emph{The Limits of Economic Policy}; the first footnote on the first page lists the papers of the series. Paper~IX is \UF, from which this text takes the producers, the taxes and the debt. Paper~IV, \citet{atashbar2026aggregation}, a preprint that has not been peer reviewed, treats the aggregation of heterogeneous agents; the present results do not use it.
+
+\paragraph{Limits of the search.} The search was made on 23 December 2026 by topic, with a general search engine, a preprint archive, publishers' records and open working papers. Paywalled texts were not read. A search that finds nothing proves nothing. Section~\ref{sec:how} says which sources were seen only in part.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this text was carried out by the author with the use of three AI systems,
+\mbox{Astra~6.3} (OpenAI), \mbox{Claude Fable~5.2} and \mbox{Claude Opus~5.6} (both Anthropic), along with his own AI modeling tool,
+Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under
+the author's direction and step-by-step guidance. The author chose the problem, directed the work at each
+stage, decided which results to pursue and set the standards of verification. Under that direction the
+results, their proofs, the programs and the first version of the text were obtained with Astra. Separate checks were then made with
+\mbox{Claude Opus~5.6} and \mbox{Claude Fable~5.2}. \mbox{Claude Opus~5.6} went through the proofs in separate readings, one for each part of the text, reran the programs and put the present text together. The decisions on what the readings found and the last check of the text were made with \mbox{Claude Fable~5.2}.
+
+This text was put together from a longer draft that reprinted most of \UF. A result about households entered it only if its proof had been read line by line and found correct, or correct after stated repairs, and the repairs were made. Each part was read once. Arguments that were newly written during these readings were read a second time: the proof of Proposition~\ref{prop:saving}, Remark~\ref{rem:yields}, Lemma~\ref{lem:exact} with Corollary~\ref{cor:size}, Proposition~\ref{prop:order}, and Proposition~\ref{prop:levels}. The statements and proofs taken from \UF{} were read as part of that text. Some connecting steps were written when the text was put together. These steps were then read once, and three of them were repaired after that reading. The repairs were not read again. The joined text has not been read again in full.
+
+\emph{Corrections.} The readings found no theorem that had to be withdrawn. They changed several statements and completed several proofs. Theorem~\ref{thm:ownership} now states the menu, the criterion, the timing and the reference yields, and the text says what the reversal depends on. That the saving plan in the ownership example is optimal against all plans is now proved. The uniqueness of the two optima needed a direct check of concavity on the whole interval around each of them. The results on moments are now stated for changes of the rate from each population's own yield, and Proposition~\ref{prop:levels} was added for the levels. The size of the gap, which the draft bounded from below, is now exact, and the order of its decline was added.
+
+\emph{Rerun of the programs.} The twenty-one programs of the draft were run again on a second machine, and all $316$ lines of output agree with the stored ones. Five of them belong to the household results of this text. The main numbers of Theorem~\ref{thm:ownership} and Proposition~\ref{prop:transfer} were also computed again with separate code from the formulas of the text, in floating point, and agree. A rerun shows that a program gives what is stated; it does not check the written argument that connects the output with the theorem. That argument was read as part of the proofs.
+
+\emph{Sources.} The sources were not all read. The theorem of \citet{sion1958} was read in the article. \citet{auclert2019}, \citet{wolf2023}, \citet{mckaywolf2023} and \citet{wuyang2020} were read in part, in working paper, manuscript or preprint versions. For \citet{lau1982} we relied on a statement of the theorem in later work, and for \citet{gorman1953,gorman1961} on descriptions in later work. For \citet{pinkus1989}, \citet{rueschendorf2013}, \citet{villani2003}, \citet{galichon2016}, \citet{manski2003}, \citet{alganetal2014}, \citet{bewley1977}, \citet{huggett1993}, \citet{aiyagari1994} and \citet{carroll1997} only the bibliographic record, and for some of the books the publisher's description or the list of contents, was checked; the text says about them only what they are generally known for. Of the other works, except the author's own, only the abstract or a part of it was seen, in some cases that of an earlier version. The text uses all these works for statements about what earlier work studies and for the origin of known ideas. The proof of Proposition~\ref{prop:gap} uses the minimax theorem of \citet{sion1958}. The other proofs use only standard facts of analysis and the results of \UF{} that are cited by number.
+
+The author has read the statements of the results and followed the overall structure of the proofs, but
+has not checked every argument line by line. The line-by-line verification was delegated to
+\mbox{Claude Opus~5.6}, which checked the arguments in separate readings and corrected them where
+needed; the outcome was checked with \mbox{Claude Fable~5.2}. The author is responsible for the content and for any errors. The results have not yet been peer
+reviewed.\par}
+
+\textbf{What rests on programs and what does not.} Computer-assisted, with exact rational numbers and intervals that are rounded outward, are: Theorem~\ref{thm:ownership}, the bounds in Lemmas~\ref{lem:implementation} and~\ref{lem:ownwelfare}, the positivity of rebates and hours in Proposition~\ref{prop:ownequilibrium}, and Proposition~\ref{prop:transfer}; Lemma~\ref{lem:monotone} and the slack in Proposition~\ref{prop:limit}(b); the ends of the curve in Proposition~\ref{prop:surprises}; the bound in Lemma~\ref{lem:repayment}; Theorem~\ref{thm:later} and Corollary~\ref{cor:cells}; and the numbers in Corollary~\ref{cor:size} and Proposition~\ref{prop:levels}. Theorem~\ref{thm:records}, Proposition~\ref{prop:first} and part (d) of Theorem~\ref{thm:moments} have written proofs that start from results in this list and in \UF.
+All other statements rest on written proofs. No program tests the equality of the records, the argument for every finite number of moments, Proposition~\ref{prop:gap}, or the order in Proposition~\ref{prop:order}; one program evaluates constants in Lemma~\ref{lem:exact} and Proposition~\ref{prop:order}. Values called a numerical illustration are floating-point results and are not used in a proof. No proof has been formally verified. Appendix~\ref{app:programs} lists the programs.
+
+\textbf{What stays open.} Section~\ref{sec:open} gives the details. No outside referee has read the text.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{3pt}
+
+\bibitem[Acharya, Challe, and Dogra(2023)]{acharyaetal2023}
+Acharya, S., E. Challe, and K. Dogra. 2023. ``Optimal Monetary Policy According to HANK.'' \emph{American Economic Review} 113(7): 1741--1782.
+
+\bibitem[Aiyagari(1994)]{aiyagari1994}
+Aiyagari, S. R. 1994. ``Uninsured Idiosyncratic Risk and Aggregate Saving.'' \emph{Quarterly Journal of Economics} 109(3): 659--684.
+
+\bibitem[Algan et~al.(2014)]{alganetal2014}
+Algan, Y., O. Allais, W. J. Den~Haan, and P. Rendahl. 2014. ``Solving and Simulating Models with Heterogeneous Agents and Aggregate Uncertainty.'' In \emph{Handbook of Computational Economics}, vol. 3, edited by K. Schmedders and K. L. Judd, 277--324. Elsevier.
+
+\bibitem[Atashbar(2026a)]{atashbar2026aggregation}
+Atashbar, T. 2026a. ``The Limits of Economic Aggregation: Heterogeneous Agents, Policy Switching, and Sharp Approximation Bounds.'' The Limits of Economic Policy, Paper~IV. Preprint, version 1.1. \url{https://doi.org/10.5281/zenodo.25400047}.
+
+\bibitem[Atashbar(2026b)]{atashbar2026unobservable}
+Atashbar, T. 2026b. ``The Unobservable Foundations and Limits of Macroeconomic Policy: Joint Identification of Natural Interest Rates, Potential Output, Fiscal Capacity, and Optimal Stabilization.'' The Limits of Economic Policy, Paper~IX. Version 1.0. \url{https://github.com/tatashbar/unobservable-foundations-and-limits-of-macroeconomic-policy}.
+
+\bibitem[Auclert(2019)]{auclert2019}
+Auclert, A. 2019. ``Monetary Policy and the Redistribution Channel.'' \emph{American Economic Review} 109(6): 2333--2367.
+
+\bibitem[Auclert et~al.(2021)]{auclertetal2021}
+Auclert, A., B. Bard\'oczy, M. Rognlie, and L. Straub. 2021. ``Using the Sequence-Space Jacobian to Solve and Estimate Heterogeneous-Agent Models.'' \emph{Econometrica} 89(5): 2375--2408.
+
+\bibitem[Auclert and Rognlie(2018)]{auclertrognlie2018}
+Auclert, A., and M. Rognlie. 2018. ``Inequality and Aggregate Demand.'' NBER Working Paper 24280.
+
+\bibitem[Bewley(1977)]{bewley1977}
+Bewley, T. 1977. ``The Permanent Income Hypothesis: A Theoretical Formulation.'' \emph{Journal of Economic Theory} 16(2): 252--292.
+
+\bibitem[Bhandari et~al.(2021)]{bhandarietal2021}
+Bhandari, A., D. Evans, M. Golosov, and T. J. Sargent. 2021. ``Inequality, Business Cycles, and Monetary-Fiscal Policy.'' \emph{Econometrica} 89(6): 2559--2599.
+
+\bibitem[Blundell and Stoker(2005)]{blundellstoker2005}
+Blundell, R., and T. M. Stoker. 2005. ``Heterogeneity and Aggregation.'' \emph{Journal of Economic Literature} 43(2): 347--391.
+
+\bibitem[Carroll(1997)]{carroll1997}
+Carroll, C. D. 1997. ``Buffer-Stock Saving and the Life Cycle/Permanent Income Hypothesis.'' \emph{Quarterly Journal of Economics} 112(1): 1--55.
+
+\bibitem[D\'avila and Schaab(2023)]{davilaschaab2023}
+D\'avila, E., and A. Schaab. 2023. ``Optimal Monetary Policy with Heterogeneous Agents: Discretion, Commitment, and Timeless Policy.'' NBER Working Paper 30961.
+
+\bibitem[Doepke and Schneider(2006)]{doepkeschneider2006}
+Doepke, M., and M. Schneider. 2006. ``Inflation and the Redistribution of Nominal Wealth.'' \emph{Journal of Political Economy} 114(6): 1069--1097.
+
+\bibitem[Galichon(2016)]{galichon2016}
+Galichon, A. 2016. \emph{Optimal Transport Methods in Economics}. Princeton University Press.
+
+\bibitem[Gorman(1953)]{gorman1953}
+Gorman, W. M. 1953. ``Community Preference Fields.'' \emph{Econometrica} 21(1): 63--80.
+
+\bibitem[Gorman(1961)]{gorman1961}
+Gorman, W. M. 1961. ``On a Class of Preference Fields.'' \emph{Metroeconomica} 13(2): 53--56.
+
+\bibitem[Heineke and Shefrin(1988)]{heinekeshefrin1988}
+Heineke, J. M., and H. M. Shefrin. 1988. ``Exact Aggregation and the Finite Basis Property.'' \emph{International Economic Review} 29(3): 525--538.
+
+\bibitem[Huggett(1993)]{huggett1993}
+Huggett, M. 1993. ``The Risk-Free Rate in Heterogeneous-Agent Incomplete-Insurance Economies.'' \emph{Journal of Economic Dynamics and Control} 17(5--6): 953--969.
+
+\bibitem[Kaplan, Moll, and Violante(2018)]{kaplanetal2018}
+Kaplan, G., B. Moll, and G. L. Violante. 2018. ``Monetary Policy According to HANK.'' \emph{American Economic Review} 108(3): 697--743.
+
+\bibitem[Kaplan and Violante(2014)]{kaplanviolante2014}
+Kaplan, G., and G. L. Violante. 2014. ``A Model of the Consumption Response to Fiscal Stimulus Payments.'' \emph{Econometrica} 82(4): 1199--1239.
+
+\bibitem[Kirman(1992)]{kirman1992}
+Kirman, A. P. 1992. ``Whom or What Does the Representative Individual Represent?'' \emph{Journal of Economic Perspectives} 6(2): 117--136.
+
+\bibitem[Krusell and Smith(1998)]{krusellsmith1998}
+Krusell, P., and A. A. Smith, Jr. 1998. ``Income and Wealth Heterogeneity in the Macroeconomy.'' \emph{Journal of Political Economy} 106(5): 867--896.
+
+\bibitem[Lau(1982)]{lau1982}
+Lau, L. J. 1982. ``A Note on the Fundamental Theorem of Exact Aggregation.'' \emph{Economics Letters} 9(2): 119--126.
+
+\bibitem[Le~Grand, Martin-Baillon, and Ragot(2026)]{legrandetal2026}
+Le~Grand, F., A. Martin-Baillon, and X. Ragot. 2026. ``Should Monetary Policy Care about Redistribution? Optimal Monetary and Fiscal Policy with Heterogeneous Agents.'' \emph{Review of Economic Studies} 93(6): 3845--3881.
+
+\bibitem[Manski(2003)]{manski2003}
+Manski, C. F. 2003. \emph{Partial Identification of Probability Distributions}. Springer.
+
+\bibitem[McKay and Wolf(2023a)]{mckaywolfjep2023}
+McKay, A., and C. K. Wolf. 2023a. ``Monetary Policy and Inequality.'' \emph{Journal of Economic Perspectives} 37(1): 121--144.
+
+\bibitem[McKay and Wolf(2023b)]{mckaywolf2023}
+McKay, A., and C. K. Wolf. 2023b. ``What Can Time-Series Regressions Tell Us About Policy Counterfactuals?'' \emph{Econometrica} 91(5): 1695--1725.
+
+\bibitem[McKay and Wolf(2026)]{mckaywolf2026}
+McKay, A., and C. K. Wolf. 2026. ``Optimal Policy Rules in HANK.'' \emph{Review of Economic Studies}, advance article rdag069.
+
+\bibitem[Patterson(2023)]{patterson2023}
+Patterson, C. 2023. ``The Matching Multiplier and the Amplification of Recessions.'' \emph{American Economic Review} 113(4): 982--1012.
+
+\bibitem[Pinkus(1989)]{pinkus1989}
+Pinkus, A. M. 1989. \emph{On $L^1$-Approximation}. Cambridge Tracts in Mathematics 93. Cambridge University Press.
+
+\bibitem[Reiter(2009)]{reiter2009}
+Reiter, M. 2009. ``Solving Heterogeneous-Agent Models by Projection and Perturbation.'' \emph{Journal of Economic Dynamics and Control} 33(3): 649--665.
+
+\bibitem[R\"uschendorf(2013)]{rueschendorf2013}
+R\"uschendorf, L. 2013. \emph{Mathematical Risk Analysis: Dependence, Risk Bounds, Optimal Allocations and Portfolios}. Springer.
+
+\bibitem[Sion(1958)]{sion1958}
+Sion, M. 1958. ``On General Minimax Theorems.'' \emph{Pacific Journal of Mathematics} 8(1): 171--176.
+
+\bibitem[Stoker(1984)]{stoker1984}
+Stoker, T. M. 1984. ``Completeness, Distribution Restrictions, and the Form of Aggregate Functions.'' \emph{Econometrica} 52(4): 887--907.
+
+\bibitem[Villani(2003)]{villani2003}
+Villani, C. 2003. \emph{Topics in Optimal Transportation}. Graduate Studies in Mathematics 58. American Mathematical Society.
+
+\bibitem[Werning(2015)]{werning2015}
+Werning, I. 2015. ``Incomplete Markets and Aggregate Demand.'' NBER Working Paper 21448.
+
+\bibitem[Wolf(2023)]{wolf2023}
+Wolf, C. K. 2023. ``The Missing Intercept: A Demand Equivalence Approach.'' \emph{American Economic Review} 113(8): 2232--2269.
+
+\bibitem[Wu and Yang(2020)]{wuyang2020}
+Wu, Y., and P. Yang. 2020. ``Polynomial Methods in Statistical Inference: Theory and Practice.'' \emph{Foundations and Trends in Communications and Information Theory} 17(4): 402--585.
+
+\end{thebibliography}
+
+\appendix
+\section{Proofs for Section~\ref{sec:economy}}\label{app:economy}
+
+\begin{proof}[Proof of Lemma~\ref{lem:accounts}]
+(a) The Euler equation of the owners for a deposit that pays $W'$ gives the price $\beta C^{\mathrm o}\,\E_t[W'/C^{\mathrm o\prime}]$. Since $W=C^{\mathrm o}$ at every history, this is $\beta C^{\mathrm o}=\beta W$.
+
+(b) This is the argument of \UFr{Lemma~2}. Admit plans of the owners with integrable dated budgets, $L^{\mathrm o}\ge0$, $C^{\mathrm o}>0$ and $\liminf_n\E_t[\beta^nA_{t+n}/C^{\mathrm o}_{t+n}]\ge0$, where $A$ is the owners' real wealth before trade, that is, bills less the deposits that they owe, and $C^{\mathrm o}_{t+n}$ is equilibrium consumption. Let $\Delta$ denote the difference between an admitted plan and the equilibrium plan. By concavity of the logarithm and $\kappa k_{(t)}/u_t=w_t/C^{\mathrm o}_t$, the gain in the utility of year $t$ is at most $(\Delta C_t-w_t\Delta L_t)/C^{\mathrm o}_t$. By \eqref{eq:bills} and (a), a portfolio of bills and deposits that delivers real wealth $A_{t+1}$ costs $\beta C^{\mathrm o}_t\,\E_t[A_{t+1}/C^{\mathrm o}_{t+1}]$. The dated budgets therefore give
+\[
+ \frac{\Delta C_t-w_t\Delta L_t}{C^{\mathrm o}_t}=\frac{\Delta A_t}{C^{\mathrm o}_t}-\beta\,\E_t\Big[\frac{\Delta A_{t+1}}{C^{\mathrm o}_{t+1}}\Big].
+\]
+Multiply by $\beta^t$, take expectations and sum from $\Delta A_0=0$. The sum of the first $n$ terms is $-\E_0[\beta^n\Delta A_n/C^{\mathrm o}_n]$. The equilibrium wealth has the limit zero: public debt by the terminal condition, and the deposits because their value in units of $C^{\mathrm o}=W$ is at most $\eta\dm$. The admitted plan satisfies the inequality for the limit inferior. So the limsup of the sums is at most zero.
+
+(c) By \eqref{eq:worker} private consumption is $W(1+\eta\bar h)=C^{\mathrm o}(1+\eta\bar h)=qF$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pricing}]
+Put $d_s=c_s\epsilon_s/[(1-\tau_s)(\epsilon_s-1)]$. The derivative of the objective at $\xi$ has the sign of $D_\xi-\xi$, where $D_\xi$ is the average of $d_s$ under weights proportional to $\varkappa_s(1-\tau_s)(\epsilon_s-1)\xi^{-\epsilon_s}$. Stationarity at one means $D_1=1$. Let $\mu_\xi$ be the probability with these weights and $\nu_\xi=(d/D_\xi)\mu_\xi$. Then
+\[
+ \frac{\dd\log D_\xi}{\dd\log\xi}=\E_{\mu_\xi}\epsilon-\E_{\nu_\xi}\epsilon .
+\]
+Rescale $d$ such that $1\le d\le\bar\varrho$, where $\bar\varrho$ is the ratio of the largest to the smallest $d_s$, and let $D$ be its mean under $\mu_\xi$. If $\bar\varrho=1$, the two measures agree. Otherwise their distance in total variation is $\E_{\mu_\xi}|d-D|/(2D)$. The convex function $|d-D|$ lies below its chord on $[1,\bar\varrho]$, so $\E_{\mu_\xi}|d-D|\le2(\bar\varrho-D)(D-1)/(\bar\varrho-1)$. Hence the distance is at most
+\[
+ \frac{(\bar\varrho-D)(D-1)}{D(\bar\varrho-1)}\le\frac{\sqrt{\bar\varrho}-1}{\sqrt{\bar\varrho}+1}<\frac16 ,
+\]
+the maximum being at $D=\sqrt{\bar\varrho}$ and the last step using $\bar\varrho<49/25$. The elasticities have a range of at most $6$, so $|\dd\log D_\xi/\dd\log\xi|<1$, and $D_\xi/\xi$ is strictly decreasing. It equals one at $\xi=1$, so the derivative of the objective is positive for $\xi<1$ and negative for $\xi>1$. For elasticities in $[5,11]$, a common cost and $1-\tau_s\in[.374,.636]$, which is the range in the legal box,
+\[
+ \bar\varrho\le\frac{5/4}{11/10}\cdot\frac{.636}{.374}=\frac{25}{22}\cdot\frac{.636}{.374}<\frac{49}{25}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:staggered}]
+This is the proof of \UFr{Proposition~7} with the factor $q$.
+
+\emph{Allocation.} Expenditure on each line is $\frac12PY$, so $Y_e=PY/(2P_e)$ for $e=1,2$, and with the productivities $L=\frac12Y\big(P/(A_1P_1)+P/(A_2P_2)\big)=\frac12Y(\rho+1/\rho)$.
+
+\emph{The late quote.} Both quotes are set before the state is known, so $P$ does not depend on the state. By $PY=N\nw u$ and $Y=qF+uG$ the ratios $Y/u$ and $F/u$ do not depend on it either, and the same is true of $Y/F$ and of $w=kF/u$. Line~2 knows the news and not the state. Its revenue weight is proportional to $Y/F$, and its unit cost relative to its own price is $w/\rho$; both are the same in all states. The first-order condition at the common quote is $\sum_sp_s(\epsilon_s-1)(1-\tau_s)=(w/\rho)\sum_sp_s\epsilon_s$, where the sums run over the disaster and the four normal cells. The mean elasticity is $8$, and the left side divided by $8$ is $D$ in \eqref{eq:D}. So $w/\rho=D$. Since $w=kF/u$, this gives $F=u\phi\rho$, $Y=u(G+q\phi\rho)$ and $Y/F=q(1+\gh/\rho)$.
+
+\emph{Market clearing.} Put $b_1=A_1P_1/N$. From $PY=N\nw u$ and $A_1P_1/P=1/\rho$ one obtains
+\begin{equation}\label{eq:late}
+ \rho(\gh+\rho)=\frac{\nw}{q\phi b_1} .
+\end{equation}
+For given $b_1$ and $\nw$ this has one positive root. The two values of $\nw$ have the ratio $1.025/.975=41/39$, which gives the first equation in \eqref{eq:stagg}; $q$ cancels in the ratio.
+
+\emph{The early quote.} Line~1 knows neither the news nor the state. Its revenue weight is proportional to $q(1+\gh/\rho)$, and its unit cost relative to its own price is $w\rho=D\rho^2$. The news is independent of the cell. So its first-order condition says that the mean of $D\rho^2$ with the weights $1+\gh/\rho$ equals $D$; the factor $q$ cancels. This is the second equation in \eqref{eq:stagg}.
+
+\emph{One solution.} Put $\Theta(\gh,v)=(1+\gh/v)(1-v^2)$. By the first equation $\rh$ is a strictly increasing function of $\rl$, since $41/39>1$ and $v(\gh+v)$ increases; also $\rh>\rl$. The partial derivative of $\Theta$ in $v$ is $-\gh(1+v^{-2})-2v<0$. So $\Theta(\gh,\rl)+\Theta(\gh,\rh(\rl))$ is strictly decreasing in $\rl$. It tends to $+\infty$ as $\rl\to0$, because then $\rh\to0$ too, and it is negative at $\rl=1$, where $\Theta(\gh,1)=0$ and $\rh>1$. So there is exactly one root, and $\rl<1<\rh$. By \eqref{eq:late}, $b_1$ is the same number for both values of the news.
+
+\emph{Global optimality.} For each line the objective reduces to that of Lemma~\ref{lem:pricing} with one cost that is common to all states, so both quotes are unique global best replies. The moment is $\E[1/F]=\E[1/u]\cdot J/\phi$ with $\E[1/u]=m$. The numbers $\ell$, $b$ and $N$ do not enter $D$ or \eqref{eq:stagg}.
+\end{proof}
+
+\begin{lemma}[Monotonicity]\label{lem:monotone}
+At $q=1$ all legal schedules and all $|\theta|\le3$ give $.45073<\gh<.55898$. On $[.44,.58]$ the function $K$ in \eqref{eq:K} is strictly decreasing and $\gh\,\rl'(\gh)<\rl(\gh)$. The proof is computer-assisted.
+\end{lemma}
+This is \UFr{Lemma~5}; its certificate is described in Appendix~\ref{app:certificates}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:limit}]
+All dates in this proof are at least $t_*$, so $q=1$.
+
+\emph{Promises are bounded.} In a staggered year $Y=u(G+\phi\rho)$ and $F=u\phi\rho$, so
+\[
+ \frac{\tau Y-uG}F=\tau-(1-\tau)\frac{\gh}\rho<\tau\le T+.136=.626 .
+\]
+In a mixed year with $F=c$ and $G=g$ the ratio is below $.24$. Rebates and faces are nonnegative. Hence \eqref{eq:gov} gives $B_t/F_t\le.626+\beta Z_{t+1}$, and taking $\E_{t-1}$ and iterating,
+\[
+ Z_t\le.626\sum_{s<n}\beta^s+\E_{t-1}\big[\beta^nZ_{t+n}\big]\qquad(n\ge1).
+\]
+The last term tends to zero by the terminal condition, so $Z_t\le.626/(1-\beta)=31.3$ at every history and for every plan.
+
+\emph{The critical continuation.} Fix a plan and let $\bar Z$ be the supremum of $Z_t$ over its incoming staggered-year histories. It is finite by the previous step. At such a history the face $B_t$ and the schedule are fixed before the news, the disaster and the next regime are drawn, and these three draws are independent of the past. Low news, a disaster and a further staggered year occur together with conditional probability $.5\times.08\times.75=.03>0$. On this event $\rho=\rl$, $u=a$, the tax is $T$, and $Z_{t+1}\le\bar Z$. With $R_t\ge0$, \eqref{eq:gov} gives
+\[
+ B_t\le a\big\{T(G+\phi\rl)-G+\beta\phi\rl\bar Z\big\},
+\]
+and multiplication by $\Gamma_t=mJ/\phi$ gives
+\begin{equation}\label{eq:worst}
+ Z_t\le amJ\big\{T\rl-(1-T)\gh+\beta\rl\bar Z\big\} .
+\end{equation}
+
+\emph{Contraction.} The right side of \eqref{eq:worst} is an affine function of $\bar Z$ with the fixed point $K(\gh)$. Its slope is at most $\beta am<1$, since $J\rl=\frac12(1+\rl/\rh)<1$. Suppose that $\bar Z>K_\theta$. Then for every legal schedule the right side of \eqref{eq:worst} is at most $\bar Z-(1-\beta am)(\bar Z-K_\theta)$, a number below $\bar Z$ that does not depend on the history. This contradicts the definition of $\bar Z$, and (a) is proved.
+
+\emph{Attainment.} By Lemma~\ref{lem:monotone} $K$ is largest at the smallest legal $\gh=G/\phi$. This is reached at $G=g$ and at the largest $\phi=D/k$, that is, by \eqref{eq:D}, at $r=0$ and $v=\vb\sign\theta$. With $Z=K_\theta$ at every settlement the budget of the disaster after low news holds with rebate zero, by the definition of $K$. Consider a normal cell after low news in which the tax is lower than $T$ by $\varepsilon$. Subtracting the budget of the disaster from that of the normal cell shows that its rebate is nonnegative if and only if
+\[
+ \varepsilon\le(1-a)\Big[T-\frac{\gh}{\gh+\rl}+\beta K_\theta\frac{\rl}{\gh+\rl}\Big].
+\]
+The right side increases as $\gh$ falls, by the two inequalities of Lemma~\ref{lem:monotone}. It is therefore smallest at $\theta=0$, where it exceeds $.121081$ (\prog{large_news.py}). The largest reduction is $.12$, so all normal cells can pay. High news raises the resources of every cell. In a mixed year the incoming face is $cK_\theta$, and the rebate is nonnegative because $T-g\ge c(1-\beta)K_\theta$, also at $|\theta|=3$ (\prog{support.py}). Faces are bounded, so the terminal condition holds.
+\end{proof}
+
+\section{The saving rule}\label{app:saving}
+\begin{proof}[Proof of Lemma~\ref{lem:saving}]
+\emph{Existence and shape.} Consumption in wage units is at least $.8-\beta\dm=.7608$, so the current utility is bounded. The Bellman operator is a contraction on the bounded continuous functions on $[.8,1.54]$ and has a unique fixed point. It preserves concavity, since the objective is jointly concave, and iteration from zero shows that $V_{\mathrm w}$ is concave. The objective is strictly concave in $d'$, so the maximizer $\sigma(\cash)$ is unique and continuous. The choice set does not depend on $\cash$, so the envelope formula gives $V_{\mathrm w}'(\cash)=1/h(\cash)$ with $h=\cash-\beta\sigma(\cash)$, with one-sided derivatives at the ends.
+
+\emph{Monotonicity.} The objective has increasing differences in $(\cash,d')$, so $\sigma$ is nondecreasing. Now take consumption $C=\cash-\beta d'$ as the choice. The continuation value is a concave function of $(\cash-C)/\beta$ and has increasing differences in $(C,\cash)$, and the interval $[\cash-\beta\dm,\cash]$ of admissible $C$ moves up with $\cash$. So $h$ is nondecreasing. Since $\cash-h(\cash)=\beta\sigma(\cash)$ is nondecreasing, $h$ is $1$-Lipschitz, and the bound on the increments of $\sigma$ follows.
+
+\emph{The threshold.} At $d'=0$ the derivative of the objective is $-\beta/\cash+\delta\int h(y')^{-1}\dd\nu(y')$. By concavity $\sigma(\cash)=0$ if and only if it is at most zero, that is, if and only if $\cash\le t_0$. Since $h(y)\le y$, Jensen's inequality gives $\int h^{-1}\dd\nu\ge1/1.04$ and $t_0\le1.274$. Since $h(y)\ge y-\beta\dm$ and $1/(y-\beta\dm)$ is convex, its chord on $[.8,1.5]$ bounds the integral over each of the states $\mathrm H$ and $\mathrm U$, which have the mean $1.04$, by
+\[
+ \frac{1-\rb}{.8-\beta\dm}+\frac{\rb}{1.5-\beta\dm} .
+\]
+In state $\mathrm N$ the integral is at most $1/(1-.0392)<1.041$, which is smaller. This gives $t_0>1.1152$ in exact arithmetic.
+
+\emph{The cap.} At $\cash\ge1.5$ the derivative at $d'=\dm$ is at least $\delta/(1.04+\dm)-\beta/(1.5-\beta\dm)>0$, by Jensen's inequality again. So $\sigma(\cash)=\dm$.
+
+\emph{Unit earnings.} Cash is then at most $1+\dm<t_0$, and saving is zero. At date zero the earnings of the next year are one for certain. The derivative at zero saving and cash one is $-\beta+\delta<0$, because $h(1)=1$.
+\end{proof}
+
+\section{Repayment in the recurrent economy}\label{app:finance}
+
+\begin{proof}[Proof of Lemma~\ref{lem:repayment}]
+\emph{Staggered years, sticky prices.} Let $Z$ be the promise at every auction. The incoming face is $Z\phi/(mJ)$. Dividing $R=\tau Y-uG-B+\beta FZ$ by $u\phi$ gives, after low news,
+\[
+ R_\phi=\tau q\rl-(1-\tau)\frac G\phi+\beta Z\rl-\frac Z{umJ},\qquad\gh=\frac G{q\phi}.
+\]
+Differentiation with $\dd\gh/\dd q=-\gh/q$ gives the formula in \eqref{eq:rebateslope}. The bound is an interval computation on the fourteen intervals of length $.01$ that cover $[.44,.58]$ (\prog{distribution.py}); there $\rl\in[.982,.988]$, and $\rl'$ and $\rh'$ come from the linear system \eqref{eq:linear}. The ratio stays in this range, because $g/(q\phi)>.44$ at the largest $q$ and $\phi$, and $\gh\le G/\phi<.58$. In every cell high news gives a larger rebate, since $\rh>\rl$. So for each cell and each news value the rebate at $q$ is at least the rebate after low news at $q=1$. The latter is nonnegative by Proposition~\ref{prop:limit}(b) for $Z=K_\theta$ and positive by \UFr{Theorem~1(a)} for $Z=X$ and the sixteen schedules. The face is set anew every year. Faces therefore differ across populations, while the promise $Z$ is constant.
+
+\emph{Staggered years, flexible prices.} All firms price with the markup of their own elasticity over a common wage. So $F^*=u(1-\tau_s)(1-1/\epsilon_s)/k$ and the face do not contain $q$, and the derivative of the rebate in $q$ is $\tau F^*>0$. At $q=1$ the rebates are at least $.0250$ by \UFr{Lemma~7}.
+
+\emph{Mixed years.} If $F/c\in[z_{\min},z_{\max}]$, $G\le G_{\max}$ and the incoming face is at most $cz_{\max}Z$, the rebate $F(Tq+\beta Z)-(1-T)G-B$ is at least
+\begin{equation}\label{eq:mixedcash}
+ (Tq+\beta Z)\,cz_{\min}-(1-T)G_{\max}-cz_{\max}Z ,
+\end{equation}
+which is not smaller than its value at $q=1$. That value is positive in the four cases that are needed \UFp{Section~7}: it exceeds $.1240$ in the record, with $.997<F/c<1.003$, $G\le.335$ and $Z=X$; $.0356$ on the menus with $|x|\le.05$ and $.30\le G\le.36$, with $.97<F/c<1.03$ and $Z=X$; $.0328$ under flexible prices; and $.1195$ in the record at the promise $K_3$. At date zero $c\cdot1.03X>B_0$. Normalized faces are bounded, so the terminal condition holds.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:upper}]
+\emph{Finite supremum.} By \eqref{eq:gov}, $Z_t=\E_{t-1}[(\tau Y-uG-R)/F+\beta Z_{t+1}]$ with $R\ge0$, and $(\tau Y-uG)/F$ is bounded by one constant $\bar s$ for all legal policies, all $q\in[1,76/75]$ and both regimes. Iterating as in the proof of Proposition~\ref{prop:limit} gives $Z_t\le\bar s/(1-\beta)$. The deposits of the workers are bounded in wage units, so the terminal condition applies to the public debt separately.
+
+\emph{The set reproduces itself.} On $\cH$ one has $q_t=1$, because $\sigma(1)=0$. All workers save zero again. With probability $\frac34\cdot\frac13$ the next year is staggered with the income state $\mathrm N$, and the auction then belongs to $\cH$. This draw is independent of the disaster and of the news, so it occurs together with low news and a disaster with positive conditional probability. Date one belongs to $\cH$, since earnings are one at dates zero and one and accounts start empty.
+
+\emph{Contraction.} Let $\bar Z$ be the essential supremum of $Z_t$ on $\cH$ over all feasible plans. On the event just described $R\ge0$ and $Z_{t+1}\le\bar Z$, which gives \eqref{eq:worst} with $\gh,\rl,J$ at $q=1$. The last step in the proof of Proposition~\ref{prop:limit}(a) then gives $\bar Z\le K_\theta$. The argument never uses $Z_{t+1}$ at histories outside $\cH$.
+\end{proof}
+
+\section{Certificates}\label{app:certificates}
+The certifying programs use closed intervals with exact rational endpoints that are rounded outward after every operation. Logarithms and exponentials are series with explicit error terms. A strict inequality for an interval therefore holds for every point of it.
+
+\paragraph{The staggered quotes and Lemma~\ref{lem:monotone}.} Partition $[.44,.58]$ into fourteen closed intervals of width $.01$. In each, put $\rl=.982$ and $\rl=.988$ and take for $\rh$ the positive root of the first equation in \eqref{eq:stagg}. The sum in the second equation is positive at the first value and negative at the second. Since this sum is strictly decreasing in $\rl$ for each fixed $\gh$, the root lies between them. Primes denote derivatives in $\gh$. With $\omega(v)=\gh(1+v^{-2})+2v$, differentiation of \eqref{eq:stagg} gives the linear system
+\begin{equation}\label{eq:linear}
+\begin{aligned}
+ \omega(\rl)\rl'+\omega(\rh)\rh'&=\frac1{\rl}-\rl+\frac1{\rh}-\rh,\\
+ (\gh+2\rh)\rh'-\tfrac{41}{39}(\gh+2\rl)\rl'&=\tfrac{41}{39}\rl-\rh .
+\end{aligned}
+\end{equation}
+Its determinant is positive. Insert the solution into $J'=-\frac12(\rl'/\rl^2+\rh'/\rh^2)$ and into the quotient rule for \eqref{eq:K}. Outward evaluation verifies $K'<0$ and $\gh\rl'-\rl<0$ on each interval (\prog{large_news.py}).
+
+\paragraph{Second derivatives of the quotes.} The program \prog{feedback.py} needs $\cC''$ and therefore $\rl''$ and $\rh''$. They solve the system with the same left side as \eqref{eq:linear}. The first right side is now
+\[
+ \sum_{v\in\{\rl,\rh\}}\Big[\Big(\frac{2\gh}{v^3}-2\Big)(v')^2-2\Big(1+\frac1{v^2}\Big)v'\Big],
+\]
+and the second is $\frac{82}{39}\big(\rl'+(\rl')^2\big)-2\big(\rh'+(\rh')^2\big)$. The chain rule at $\gh=g/(q_1\phi_1)$ gives $\cC'$, $\cC''$ and $\cN'$ on $1.08\le q_1\le1.10$.
+
+\paragraph{The profile in Theorem~\ref{thm:ownership}.} All functions are taken at $x$ and primes are derivatives in $x$. With
+\[
+ \cL_0'=(e^{-x}-.8)s'-e^{-x}s,\qquad\cL_0''=(e^{-x}-.8)s''-2e^{-x}s'+e^{-x}s,
+\]
+$\cash_\chi'=.25e^fs$, $\cash_\chi''=.25e^f(s'+s^2)$, and $\omega_\chi=1/(1+\delta)$ for $\chi=1$ and $\omega_\chi=1$ for $\chi=0$, one has $q'=\frac29\omega_\chi\cash_\chi'$, $q''=\frac29\omega_\chi\cash_\chi''$ and
+\begin{align*}
+ V'={}&-(1+\psi)s-k_0c\,(q\cL_0'+q'\cL_0)-\psi\frac{\cL_0'}{\cL_0}+\frac29\,\frac{\cash_\chi'}{h_\chi}+\cC'(q_1)\,q_1',\\
+ V''={}&-(1+\psi)s'-k_0c\,(q\cL_0''+2q'\cL_0'+q''\cL_0)-\psi\Big[\frac{\cL_0''}{\cL_0}-\Big(\frac{\cL_0'}{\cL_0}\Big)^2\Big]\\
+ &+\frac29\Big[\frac{\cash_\chi''}{h_\chi}-\omega_\chi\Big(\frac{\cash_\chi'}{h_\chi}\Big)^2\Big]+\cC'(q_1)\,q_1''+\cC''(q_1)\,(q_1')^2 .
+\end{align*}
+The term $\cash_\chi'/h_\chi$ is the envelope formula for the holder. The program checks that $G_j$ is inside $(.30,.36)$, that $\cash_\chi$ gives $0<d_1<1$ and $.65(1+d_1)<\beta$ (aligned) or $\delta\cash_0<\beta$ (crossed), that the date-zero rebate and the owners' hours are positive over the whole menu, and it carries out the exclusion outside $J_\chi$ and the $24$ bisections that enclose the optimum. Inside $J_\chi$ it accepts an interval if $V''<0$. The bounds $-10.9$ and $-9.69$ on the whole of $J_\chi$, the reference yields, and the yields at the optimum come from the additional check named in Appendix~\ref{app:programs}.
+
+\paragraph{The profiles in Theorem~\ref{thm:later}.} From \eqref{eq:gain} and \eqref{eq:Vq},
+\begin{align*}
+ V_q'&=-(1+\psi)s-\Big(k_0cq+\frac\psi{\cL_0}\Big)\cL_0',\\
+ V_q''&=-(1+\psi)s'-\Big(k_0cq+\frac\psi{\cL_0}\Big)\cL_0''+\psi\Big(\frac{\cL_0'}{\cL_0}\Big)^2 .
+\end{align*}
+The programs \prog{distribution.py} and \prog{states.py} cover the menu for the rate by $200$ closed intervals of length $.0005$, with bisection in \prog{states.py} where needed, and compare on each interval outside $J$ the value at the center plus half the length times the largest absolute slope with the value at $\pm.02$.
+
+\section{The order of the gap}\label{app:order}
+\begin{proof}[Proof of Proposition~\ref{prop:order}]
+\emph{The saving rule.} For $d\in[0,\dm]$ let $\cI(d)=\int h(y+d)^{-1}\dd\nu(y)$ and $\cM(d)=\beta d+\beta/(\delta\,\cI(d))$. The first-order condition gives $\sigma=\cM^{-1}$ on $[t_0,t_1]$, $t_0=\cM(0)$, $t_1=\cM(\dm)<1.297$. Lemma~\ref{lem:saving} and Lemma~\ref{lem:exact}(a) give $h$ explicitly at $1+d$, $.8+d$, $1.05+d$ (no saving) and at $1.5+d$, $1.30+d$ (saving $\dm$). Hence
+\[
+ 3\,\cI'(d)=-\frac1{(1+d)^2}-\frac{1.36-\rb}{(.8+d)^2}-\frac{\rb}{(1.5+d-\beta\dm)^2}+2.56\Big[\frac1{1.30+d-\beta\dm}-\frac1{1.05+d}\Big]<0 .
+\]
+So $\cM$ is smooth and $\cM'=\beta(1+|\cI'|/(\delta\,\cI^2))$; with $\cI\ge.97455$ this gives $\beta\le\cM'\le2.338$. Therefore $\Delta(y)=\sigma(y+\dm)-\sigma(y)$ satisfies $|\Delta'|\le1/\beta$ on $[.8,1.30]$ and is smooth between the points $t_0-\dm,\ t_0,\ t_1-\dm,\ t_1$, which lie in $(1.05,1.30)$. The smallest is $y_1=t_0-\dm\in(1.0752,1.234]$. There the slope of $\Delta$ jumps by $s_0=1/\cM'(0)\ge.427$.
+
+\emph{Upper bound.} Let $a_i$, $0\le i\le n$, be proportional to $\sin((i+1)\pi/(n+2))$ with $\sum a_i^2=1$, and let $\mathcal F(\varphi)=\frac1{2\pi}|\sum_ia_ie^{\mathrm i\,i\varphi}|^2$, where $\mathrm i$ is the imaginary unit. This is a nonnegative even trigonometric polynomial of degree $n$ with integral one. The vector $(a_i)$ is an eigenvector of the adjacency matrix of a path with $n+1$ vertices, with the eigenvalue $2\cos(\pi/(n+2))$, so $\int\cos\varphi\,\mathcal F=\sum a_ia_{i+1}=\cos(\pi/(n+2))$. As $\varphi^2\le\frac{\pi^2}2(1-\cos\varphi)$ on $[-\pi,\pi]$, $\int\varphi^2\mathcal F\le\pi^4/(4(n+2)^2)$.
+
+Put $g_\Delta(\vartheta)=\Delta(1.05+.25\cos\vartheta)$. It is even and Lipschitz, and $g_\Delta'$ has finite variation $V_\Delta$ over a period. The convolution $g_\Delta*\mathcal F$ is $p(1.05+.25\cos\vartheta)$ with $p\in\cP_n$. Since $\|g_\Delta(\cdot+\varphi)-2g_\Delta+g_\Delta(\cdot-\varphi)\|_{L^1}\le\varphi^2V_\Delta$ and $\mathcal F$ is even, $\|g_\Delta*\mathcal F-g_\Delta\|_{L^1(\dd\vartheta)}\le\frac{V_\Delta}2\int\varphi^2\mathcal F$. This bounds $\int_{1.05}^{1.30}|p-\Delta|\,\dd y$ by a constant times $n^{-2}$. At the atom, $\vartheta=\pi$, $g_\Delta(\pi)=0$ and $|g_\Delta(\pi+\varphi)|\le\frac{.25}\beta(1-\cos\varphi)$, so $|p(.8)|\le\frac{.25}\beta(1-\cos\frac\pi{n+2})$. Hence $\cG_n\le e_n^*=O(n^{-2})$.
+
+\emph{Lower bound.} On $[1.05,1.30]$ write $y=1.175+.125\cos\vartheta$, and let $\vartheta_1\in(0,\pi)$ correspond to $y_1$. Put $\pi_*(.8)=0$ and
+\[
+ \pi_*=-\frac1{n+2}\sum_{l=n+2}^{2n+3}\sin(l\vartheta_1)\sin(l\vartheta)
+\]
+on the interval. Then $|\pi_*|\le1$ and $\int|\pi_*|\,\dd\nuU\le.64<2\rb$. For $p\in\cP_n$, $p\sin\vartheta$ is a sine polynomial of degree at most $n+1$, so $\int\pi_*p\,\dd\nuU=0$. Thus $\pi_*$ is the difference of two admissible assignments and $\cG_n\ge\int\pi_*\Delta\,\dd\nuU=.32\int_0^\pi\pi_*\Phi\,\dd\vartheta$ with $\Phi=\Delta\sin\vartheta$. Let $\vartheta_j$ be the angles of the break points and $\kappa_j$ the slope jumps of $\Delta$ there, $\kappa_1=s_0$. Integrating by parts twice between the breaks,
+\[
+ \int_0^\pi\Phi\sin(l\vartheta)\,\dd\vartheta=-\frac1{l^2}\Big[\sum_j.125\,\kappa_j\sin^2\vartheta_j\,\sin(l\vartheta_j)+o(1)\Big].
+\]
+Insert this. The term $j=1$ contains $\sin^2(l\vartheta_1)=\frac12(1-\cos2l\vartheta_1)$, and $\sum_{l=n+2}^{2n+3}l^{-2}\sim1/(2n)$. All other terms are sums of $\cos(l\varphi)/l^2$ with $\varphi$ not a multiple of $2\pi$; by summation by parts they are $O(n^{-2})$. Therefore
+\[
+ \liminf_nn^2\cG_n\ge.32\cdot.125\cdot\tfrac14\,s_0\sin^2\vartheta_1=.01\,s_0\sin^2\vartheta_1\ge.0015,
+\]
+because $y_1\in(1.0752,1.234]$ gives $\sin^2\vartheta_1\ge.362$. Finally $\cG_n>0$ for each of the finitely many remaining $n$, by Proposition~\ref{prop:gap}.
+\end{proof}
+
+\section{Programs}\label{app:programs}
+
+The programs are in the repository named on the first page. The table says what each one establishes and with which arithmetic. \emph{Exact} means closed intervals with exact rational endpoints that are rounded outward after every operation, so that a verified inequality holds for every point of an interval. \emph{Floating point} means ordinary double precision; such programs are comparisons and are not part of a proof. No program proves a theorem alone. Each verifies inequalities that a written proof uses.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.53\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\hline
+Program & What it establishes & Arithmetic\\\hline
+\endhead
+\hline
+\endfoot
+\prog{feedback.py} & Both optima, the exclusion of all other rates and the purchases in Theorem~\ref{thm:ownership}; the bounds in Lemmas~\ref{lem:implementation} and~\ref{lem:ownwelfare}; rebates and hours in Proposition~\ref{prop:ownequilibrium}; Proposition~\ref{prop:transfer}; output before the intervention & exact\\
+\prog{distribution.py} & Bounds for the threshold in Lemma~\ref{lem:saving} (it tests $t_0>1.115$ and prints $1.115200183$); range of $q$; ends of the curve in Proposition~\ref{prop:surprises}; the bound in Lemma~\ref{lem:repayment}; hours in Lemma~\ref{lem:hours}; Theorem~\ref{thm:later}. Its lower bound for the gap of the kernel $e_0$ is replaced by the exact value in Lemma~\ref{lem:exact} & exact\\
+\prog{states.py} & Corollary~\ref{cor:cells} & exact\\
+\prog{large_news.py}, \prog{support.py} & Lemma~\ref{lem:monotone} and the slack in Proposition~\ref{prop:limit}(b); shared with \UF & exact\\
+\prog{nonlinear.py}, \prog{policy_bounds.py} & Functions for the mixed year that the programs above use; the bounds from \eqref{eq:mixedcash}; shared with \UF & exact\\
+\prog{bounds.py}, \prog{core.py} & Libraries: intervals, logarithm, roots; formulas of the economy; shared with \UF & exact\\\hline
+\prog{additional_checks/ownership_yields.py} & Bounds for $V''$ on the whole of $J_\chi$ and the nominal and real yields in Theorem~\ref{thm:ownership} & exact\\
+\prog{additional_checks/rate_slope.py} & The slope $\dd x^*/\dd q$ in Corollary~\ref{cor:size} & exact\\
+\prog{additional_checks/household_constants.py} & Constants in Lemma~\ref{lem:exact} and Proposition~\ref{prop:order} & exact\\
+\prog{additional_checks/rate_levels.py} & The bounds in Proposition~\ref{prop:levels} & exact\\\hline
+\prog{independent_feedback.py} & Rebuilds Theorem~\ref{thm:ownership} and Proposition~\ref{prop:transfer} from nominal quotes, household accounts and utility levels. It uses the same model equations, so it checks the arithmetic only & floating point\\
+\prog{saving_check.py} & The household rule on grids of $24$ and $96$ intervals, for the illustration in Section~\ref{sec:size} & floating point\\\hline
+\prog{verify.py} & Runs nine of the programs above; the two libraries are imported, and it does not run those in \prog{additional_checks} & --\\
+\end{longtable}}
+
+The programs need only the standard library of Python.
+
+\end{document}
